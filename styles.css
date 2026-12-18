@@ -1,42 +1,48 @@
 :root {
-  --bg: #f8f6f1;
-  --bg-elevated: #fdfcf9;
-  --surface: #ffffff;
-  --text: #0f172a;
-  --text-muted: #475569;
+  --bg: #f4efe6;
+  --bg-elevated: rgba(253, 250, 245, 0.78);
+  --surface: rgba(255, 255, 255, 0.82);
+  --text: #0c1626;
+  --text-muted: #3f4e63;
   --primary: #0b4f7c;
   --primary-hover: #083a5c;
-  --primary-soft: rgba(11, 79, 124, 0.08);
-  --accent: #b85324;
-  --accent-soft: rgba(184, 83, 36, 0.1);
-  --emerald: #0f766e;
-  --border: #e2dcd0;
-  --border-strong: #cfc6b4;
-  --grid-line: rgba(15, 23, 42, 0.04);
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 12px 32px rgba(11, 31, 58, 0.07);
+  --primary-soft: rgba(11, 79, 124, 0.1);
+  --accent: #b5471c;
+  --accent-soft: rgba(181, 71, 28, 0.11);
+  --emerald: #0d7a6f;
+  --border: rgba(186, 174, 154, 0.55);
+  --border-strong: rgba(148, 134, 112, 0.7);
+  --dot-color: rgba(12, 22, 38, 0.08);
+  --mesh-1: rgba(11, 79, 124, 0.12);
+  --mesh-2: rgba(181, 71, 28, 0.09);
+  --mesh-3: rgba(13, 122, 111, 0.08);
+  --shadow-sm: 0 2px 10px rgba(12, 22, 38, 0.045);
+  --shadow-md: 0 14px 36px rgba(11, 31, 58, 0.08);
   --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", Consolas, monospace;
 }
 
 [data-theme="dark"] {
-  --bg: #070d16;
-  --bg-elevated: #0c1524;
-  --surface: #111d30;
-  --text: #f1f5f9;
-  --text-muted: #94a3b8;
-  --primary: #67b8f7;
-  --primary-hover: #89cafb;
-  --primary-soft: rgba(103, 184, 247, 0.12);
-  --accent: #f08e52;
-  --accent-soft: rgba(240, 142, 82, 0.14);
+  --bg: #050a12;
+  --bg-elevated: rgba(12, 21, 36, 0.78);
+  --surface: rgba(16, 28, 48, 0.78);
+  --text: #f3f6fb;
+  --text-muted: #a3b4cc;
+  --primary: #6cc2ff;
+  --primary-hover: #94d4ff;
+  --primary-soft: rgba(108, 194, 255, 0.13);
+  --accent: #f59556;
+  --accent-soft: rgba(245, 149, 86, 0.15);
   --emerald: #2dd4bf;
-  --border: #1e2d45;
-  --border-strong: #2c4060;
-  --grid-line: rgba(103, 184, 247, 0.05);
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
-  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.42);
+  --border: rgba(45, 68, 102, 0.55);
+  --border-strong: rgba(74, 105, 150, 0.7);
+  --dot-color: rgba(108, 194, 255, 0.09);
+  --mesh-1: rgba(14, 78, 130, 0.24);
+  --mesh-2: rgba(181, 71, 28, 0.14);
+  --mesh-3: rgba(20, 110, 105, 0.16);
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.45);
 }
 
 *,
@@ -53,9 +59,17 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans);
+  font-size: 1rem;
   background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 75% 50% at 88% 8%, var(--mesh-1), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 8% 42%, var(--mesh-2), transparent 58%),
+    radial-gradient(ellipse 70% 50% at 85% 86%, var(--mesh-3), transparent 60%),
+    radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+  background-attachment: fixed;
   color: var(--text);
-  line-height: 1.65;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
@@ -95,9 +109,10 @@ body {
 h1, h2, h3, h4 {
   font-family: var(--font-serif);
   font-weight: 600;
-  line-height: 1.15;
+  line-height: 1.14;
   margin-top: 0;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
+  color: var(--text);
 }
 
 a {
@@ -283,15 +298,9 @@ code {
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 4.2rem 0 3.8rem;
+  padding: 4.4rem 0 4rem;
   border-bottom: 1px solid var(--border);
-  background-color: var(--bg);
-  background-image:
-    radial-gradient(circle at 82% 18%, var(--primary-soft), transparent 45%),
-    radial-gradient(circle at 12% 85%, var(--accent-soft), transparent 40%),
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+  background: transparent;
 }
 
 .hero-canvas {
@@ -359,9 +368,12 @@ code {
 .hero-italic {
   display: block;
   font-style: italic;
-  font-weight: 400;
-  font-size: clamp(1.3rem, 2.3vw, 1.82rem);
-  color: var(--primary);
+  font-weight: 500;
+  font-size: clamp(1.32rem, 2.35vw, 1.88rem);
+  background: linear-gradient(120deg, var(--primary) 15%, var(--accent) 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   margin-top: 0.35rem;
 }
 
@@ -374,6 +386,11 @@ code {
 
 .hero-lead strong {
   color: var(--text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-soft);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
 }
 
 .hero-actions {
@@ -597,6 +614,7 @@ code {
   position: relative;
   overflow: hidden;
   background: var(--surface);
+  backdrop-filter: blur(10px);
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 1.55rem;
@@ -931,6 +949,7 @@ code {
   display: flex;
   flex-direction: column;
   background: var(--surface);
+  backdrop-filter: blur(10px);
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 1.45rem;
@@ -1477,6 +1496,7 @@ code {
 
   body {
     background: #ffffff !important;
+    background-image: none !important;
     color: #111111 !important;
     font-family: "Times New Roman", Georgia, serif;
     font-size: 10pt;
