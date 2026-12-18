@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="sa-grad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B4F7C" />
+      <stop offset="100%" stop-color="#B85324" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#sa-grad)" />
+  <rect x="4.5" y="4.5" width="55" height="55" rx="10.5" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" />
+  <text x="32" y="41" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="700" letter-spacing="1">SA</text>
+  <circle cx="51" cy="13" r="3.2" fill="#FFFFFF" fill-opacity="0.9" />
+</svg>
