@@ -10,11 +10,25 @@
   const copyEmailBtn = document.getElementById("copy-email-btn");
   const emailText = document.getElementById("email-text");
   const yearEl = document.getElementById("current-year");
+  const floatingTop = document.getElementById("floating-top");
+  const toastEl = document.getElementById("toast");
 
-  // Set current year
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Current year
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
   }
+
+  // Toast helper
+  let toastTimer;
+  const showToast = (message) => {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+  };
 
   // Theme initialization & toggle
   const savedTheme = localStorage.getItem("portfolio-theme");
@@ -22,13 +36,16 @@
     root.setAttribute("data-theme", savedTheme);
   }
 
+  const toggleTheme = () => {
+    const current = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    const next = current === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    localStorage.setItem("portfolio-theme", next);
+    showToast(`Switched to ${next} theme`);
+  };
+
   if (themeToggle) {
-    themeToggle.addEventListener("click", () => {
-      const current = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
-      const next = current === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      localStorage.setItem("portfolio-theme", next);
-    });
+    themeToggle.addEventListener("click", toggleTheme);
   }
 
   // Print Academic CV
@@ -70,26 +87,75 @@
     });
   });
 
-  // Copy email to clipboard
-  if (copyEmailBtn && emailText) {
-    const labelSpan = copyEmailBtn.querySelector("span") || copyEmailBtn;
-    copyEmailBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(emailText.textContent.trim());
+  // Copy email helper
+  const copyEmail = async () => {
+    if (!emailText) return;
+    const addr = emailText.textContent.trim();
+    try {
+      await navigator.clipboard.writeText(addr);
+      showToast(`Copied ${addr}`);
+      if (copyEmailBtn) {
+        const labelSpan = copyEmailBtn.querySelector("span") || copyEmailBtn;
         const original = labelSpan.textContent;
         labelSpan.textContent = "Copied!";
         setTimeout(() => {
           labelSpan.textContent = original;
         }, 1800);
-      } catch {
-        labelSpan.textContent = "Select & Copy";
       }
+    } catch {
+      showToast("Select and copy email manually");
+    }
+  };
+
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener("click", copyEmail);
+  }
+
+  // Active nav link & scroll progress & floating back-to-top
+  const sections = document.querySelectorAll("main section[id]");
+  const navLinks = document.querySelectorAll(".main-nav a");
+
+  if ("IntersectionObserver" in window) {
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute("id");
+            navLinks.forEach((link) => {
+              link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
+            });
+          }
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px" }
+    );
+    sections.forEach((section) => navObserver.observe(section));
+  }
+
+  const onScroll = () => {
+    const scrollTop = window.scrollY;
+    if (readProgress) {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      readProgress.style.width = `${pct}%`;
+    }
+    if (floatingTop) {
+      floatingTop.classList.toggle("visible", scrollTop > 420);
+    }
+  };
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  if (floatingTop) {
+    floatingTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
 
-  // Reveal chapters smoothly on scroll
+  // Scroll-reveal chapters
   const revealEls = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
+  if ("IntersectionObserver" in window && !prefersReducedMotion) {
     const revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -106,35 +172,254 @@
     revealEls.forEach((el) => el.classList.add("is-visible"));
   }
 
-  // Highlight active navigation link on scroll
-  const sections = document.querySelectorAll("main section[id]");
-  const navLinks = document.querySelectorAll(".main-nav a");
+  // Cursor spotlight glow on panels & project tiles
+  document.querySelectorAll(".panel, .project-tile").forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    });
+  });
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const id = entry.target.getAttribute("id");
-          navLinks.forEach((link) => {
-            link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
-          });
+  // Interactive Academic Trajectory Roadmap
+  const roadmapSteps = document.querySelectorAll(".roadmap-step");
+  const roadmapDetailText = document.getElementById("roadmap-detail-text");
+  const phaseNotes = {
+    "1": "Currently mastering Algorithm Analysis, Data Structures, and Machine Learning foundations while building practical academic tools at RUET (2nd Year, Even Semester).",
+    "2": "Targeting faculty-supervised undergraduate research in AI/ML and Algorithms, contributing to open-source research codebases, and authoring a B.Sc. thesis.",
+    "3": "Pursuing graduate research (M.Sc./Ph.D.) and serving as a university faculty member dedicated to high-impact research and inspiring student mentorship."
+  };
+
+  roadmapSteps.forEach((step) => {
+    step.addEventListener("click", () => {
+      roadmapSteps.forEach((s) => s.classList.remove("active"));
+      step.classList.add("active");
+      if (roadmapDetailText && phaseNotes[step.dataset.phase]) {
+        roadmapDetailText.textContent = phaseNotes[step.dataset.phase];
+      }
+    });
+  });
+
+  // Animated Stat Count-Up
+  const counters = document.querySelectorAll(".count-up");
+  if (!prefersReducedMotion) {
+    counters.forEach((el) => {
+      const target = parseFloat(el.dataset.target);
+      const decimals = parseInt(el.dataset.decimals || "0", 10);
+      const duration = 900;
+      const start = performance.now();
+
+      const tick = (now) => {
+        const progress = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = (target * eased).toFixed(decimals);
+        if (progress < 1) requestAnimationFrame(tick);
+        else el.textContent = target.toFixed(decimals);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
+
+  // Smooth Role Rotator
+  const roleEl = document.getElementById("role-rotator");
+  if (roleEl && !prefersReducedMotion) {
+    const roles = [
+      "Aspiring University Educator & CS Researcher",
+      "Algorithms & Data Structures Enthusiast",
+      "Machine Learning & Open-Source Builder"
+    ];
+    let roleIdx = 0;
+    let charIdx = roles[0].length;
+    let deleting = true;
+
+    const typeLoop = () => {
+      const current = roles[roleIdx];
+      if (deleting) {
+        charIdx--;
+        roleEl.textContent = current.slice(0, charIdx);
+        if (charIdx === 0) {
+          deleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+          setTimeout(typeLoop, 320);
+          return;
         }
-      });
-    },
-    { rootMargin: "-35% 0px -55% 0px" }
-  );
-
-  sections.forEach((section) => observer.observe(section));
-
-  // Reading progress bar
-  if (readProgress) {
-    const updateProgress = () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
-      readProgress.style.width = `${pct}%`;
+        setTimeout(typeLoop, 26);
+      } else {
+        charIdx++;
+        roleEl.textContent = current.slice(0, charIdx);
+        if (charIdx === current.length) {
+          deleting = true;
+          setTimeout(typeLoop, 2600);
+          return;
+        }
+        setTimeout(typeLoop, 42);
+      }
     };
-    window.addEventListener("scroll", updateProgress, { passive: true });
-    updateProgress();
+    setTimeout(typeLoop, 2800);
+  }
+
+  // Quick Jump / Command Palette (Ctrl+K)
+  const cmdBackdrop = document.getElementById("cmd-backdrop");
+  const cmdOpenBtn = document.getElementById("cmd-open-btn");
+  const cmdCloseBtn = document.getElementById("cmd-close");
+  const cmdInput = document.getElementById("cmd-input");
+  const cmdItems = document.querySelectorAll(".cmd-item");
+
+  const openCmd = () => {
+    if (!cmdBackdrop) return;
+    cmdBackdrop.hidden = false;
+    if (cmdInput) {
+      cmdInput.value = "";
+      cmdItems.forEach((item) => (item.hidden = false));
+      cmdInput.focus();
+    }
+  };
+
+  const closeCmd = () => {
+    if (cmdBackdrop) cmdBackdrop.hidden = true;
+  };
+
+  if (cmdOpenBtn) cmdOpenBtn.addEventListener("click", openCmd);
+  if (cmdCloseBtn) cmdCloseBtn.addEventListener("click", closeCmd);
+  if (cmdBackdrop) {
+    cmdBackdrop.addEventListener("click", (e) => {
+      if (e.target === cmdBackdrop) closeCmd();
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (cmdBackdrop && cmdBackdrop.hidden) openCmd();
+      else closeCmd();
+    } else if (e.key === "Escape" && cmdBackdrop && !cmdBackdrop.hidden) {
+      closeCmd();
+    }
+  });
+
+  if (cmdInput) {
+    cmdInput.addEventListener("input", () => {
+      const q = cmdInput.value.trim().toLowerCase();
+      cmdItems.forEach((item) => {
+        const match = item.textContent.toLowerCase().includes(q);
+        item.hidden = !match;
+      });
+    });
+  }
+
+  cmdItems.forEach((item) => {
+    item.addEventListener("click", () => {
+      const action = item.dataset.action;
+      closeCmd();
+      if (action.startsWith("nav:")) {
+        const target = document.querySelector(action.slice(4));
+        if (target) target.scrollIntoView({ behavior: "smooth" });
+      } else if (action === "print") {
+        window.print();
+      } else if (action === "theme") {
+        toggleTheme();
+      } else if (action === "copy-email") {
+        copyEmail();
+      }
+    });
+  });
+
+  // Interactive Algorithmic Particle Network Canvas
+  const canvas = document.getElementById("hero-canvas");
+  if (canvas && !prefersReducedMotion) {
+    const ctx = canvas.getContext("2d");
+    const hero = canvas.parentElement;
+    let width = 0;
+    let height = 0;
+    const mouse = { x: -9999, y: -9999 };
+    const nodes = [];
+    const NODE_COUNT = 34;
+
+    const resize = () => {
+      width = canvas.width = hero.clientWidth;
+      height = canvas.height = hero.clientHeight;
+    };
+
+    const initNodes = () => {
+      nodes.length = 0;
+      for (let i = 0; i < NODE_COUNT; i++) {
+        nodes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          r: Math.random() * 1.8 + 1.5
+        });
+      }
+    };
+
+    hero.addEventListener("pointermove", (e) => {
+      const rect = hero.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+    });
+
+    hero.addEventListener("pointerleave", () => {
+      mouse.x = -9999;
+      mouse.y = -9999;
+    });
+
+    const draw = () => {
+      ctx.clearRect(0, 0, width, height);
+      const isDark = root.getAttribute("data-theme") === "dark";
+      const nodeColor = isDark ? "rgba(103, 184, 247, 0.42)" : "rgba(11, 79, 124, 0.28)";
+      const lineRGB = isDark ? "103, 184, 247" : "11, 79, 124";
+
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        a.x += a.vx;
+        a.y += a.vy;
+
+        if (a.x < 0 || a.x > width) a.vx *= -1;
+        if (a.y < 0 || a.y > height) a.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        ctx.fillStyle = nodeColor;
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 135) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = `rgba(${lineRGB}, ${(1 - dist / 135) * 0.16})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+
+        const mdx = a.x - mouse.x;
+        const mdy = a.y - mouse.y;
+        const mdist = Math.hypot(mdx, mdy);
+        if (mdist < 160) {
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = `rgba(${lineRGB}, ${(1 - mdist / 160) * 0.28})`;
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+        }
+      }
+
+      requestAnimationFrame(draw);
+    };
+
+    resize();
+    initNodes();
+    window.addEventListener("resize", () => {
+      resize();
+      initNodes();
+    });
+    requestAnimationFrame(draw);
   }
 })();
