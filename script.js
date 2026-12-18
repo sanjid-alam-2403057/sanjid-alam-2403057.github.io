@@ -5,7 +5,8 @@
   const menuToggle = document.getElementById("menu-toggle");
   const mainNav = document.getElementById("main-nav");
   const filterBtns = document.querySelectorAll(".filter-btn");
-  const projectCards = document.querySelectorAll(".project-card");
+  const projectCards = document.querySelectorAll(".project-tile");
+  const readProgress = document.getElementById("read-progress");
   const copyEmailBtn = document.getElementById("copy-email-btn");
   const emailText = document.getElementById("email-text");
   const yearEl = document.getElementById("current-year");
@@ -104,4 +105,16 @@
   );
 
   sections.forEach((section) => observer.observe(section));
+
+  // Reading progress bar
+  if (readProgress) {
+    const updateProgress = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      readProgress.style.width = `${pct}%`;
+    };
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+  }
 })();

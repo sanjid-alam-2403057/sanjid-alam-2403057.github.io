@@ -3,48 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sanjid Alam — Undergraduate CSE Student & Aspiring Researcher | RUET</title>
-  <meta name="description" content="Academic and engineering portfolio of Sanjid Alam, Undergraduate Computer Science & Engineering student at RUET. Aspiring university educator and researcher." />
+  <title>Sanjid Alam — CSE Undergraduate &amp; Aspiring Researcher · RUET</title>
+  <meta name="description" content="Academic monograph and engineering portfolio of Sanjid Alam, Computer Science &amp; Engineering undergraduate at RUET. Aspiring university educator and researcher." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="read-progress" id="read-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <!-- Top Navigation -->
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="Sanjid Alam Home">
-        <span class="brand-mark">SA</span>
-        <span class="brand-text">
-          <strong>Sanjid Alam</strong>
-          <small>CSE · RUET</small>
-        </span>
+        <span class="brand-index">2403057</span>
+        <span class="brand-divider" aria-hidden="true">/</span>
+        <span class="brand-name">Sanjid Alam</span>
       </a>
 
       <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
-        <a href="#vision">Research &amp; Teaching</a>
-        <a href="#education">Education</a>
-        <a href="#projects">Projects</a>
-        <a href="#honors">Honors</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
+        <a href="#vision"><span class="nav-num">01</span> Vision</a>
+        <a href="#education"><span class="nav-num">02</span> Education</a>
+        <a href="#projects"><span class="nav-num">03</span> Projects</a>
+        <a href="#honors"><span class="nav-num">04</span> Honors</a>
+        <a href="#skills"><span class="nav-num">05</span> Skills</a>
+        <a href="#contact"><span class="nav-num">06</span> Contact</a>
       </nav>
 
       <div class="header-actions">
         <button type="button" class="icon-btn" id="print-cv-btn" title="Print / Save as Academic CV" aria-label="Print Academic CV">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 6 2 18 2 18 9"></polyline>
             <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
             <rect x="6" y="14" width="12" height="8"></rect>
           </svg>
-          <span class="btn-label">CV</span>
+          <span>Print CV</span>
         </button>
 
         <button type="button" class="icon-btn" id="theme-toggle" title="Toggle dark/light theme" aria-label="Toggle color theme">
-          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
             <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -55,13 +54,12 @@
             <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
           </svg>
-          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
 
         <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu">
-          <span></span>
           <span></span>
           <span></span>
         </button>
@@ -70,437 +68,442 @@
   </header>
 
   <main id="main-content">
-    <!-- Hero Section -->
-    <section class="hero section">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="eyebrow">
-            <span class="status-dot" aria-hidden="true"></span>
-            Undergraduate CSE Student · 2nd Year, Even Semester
+    <!-- Hero Dossier -->
+    <section class="hero">
+      <div class="container hero-layout">
+        <div class="hero-main">
+          <div class="kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            ACADEMIC DOSSIER · 2ND YEAR EVEN SEMESTER
           </div>
-          <h1>Sanjid Alam</h1>
-          <p class="hero-subtitle">
-            B.Sc. in Computer Science &amp; Engineering at
+
+          <h1>
+            Sanjid Alam
+            <span class="hero-italic">Aspiring University Educator &amp; CS Researcher</span>
+          </h1>
+
+          <p class="hero-lead">
+            Undergraduate student in <strong>Computer Science &amp; Engineering</strong> at
             <strong>Rajshahi University of Engineering &amp; Technology (RUET)</strong>.
-            Aspiring <strong>University Educator</strong> and <strong>Researcher</strong>
-            building strong foundations in algorithms, machine learning, and impactful software systems.
+            Building a rigorous foundation in algorithms, machine learning, and educational software systems.
           </p>
 
-          <div class="hero-meta">
-            <span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-              Rajshahi, Bangladesh
-            </span>
-            <span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
-              Roll / ID: 2403057
-            </span>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">Explore Selected Work &darr;</a>
+            <a href="https://github.com/sanjid-alam-2403057" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub</a>
+            <a href="https://www.linkedin.com/in/sanjid-alam/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn</a>
+            <a href="mailto:sanjid.cse.ruet@gmail.com" class="btn btn-ghost">Email</a>
           </div>
 
-          <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary">Explore Projects</a>
-            <a href="https://github.com/sanjid-alam-2403057" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub Profile</a>
-            <a href="https://www.linkedin.com/in/sanjid-alam/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn</a>
+          <!-- Editorial Metrics Strip -->
+          <div class="metrics-strip" aria-label="Key Academic Metrics">
+            <div class="metric-cell">
+              <span class="metric-label">Current CGPA</span>
+              <strong class="metric-value">3.81 <small>/ 4.00</small></strong>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Standing</span>
+              <strong class="metric-value">2nd Year <small>Even Sem</small></strong>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Open Source</span>
+              <strong class="metric-value">535+ <small>Contributions</small></strong>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Location</span>
+              <strong class="metric-value">Rajshahi <small>Bangladesh</small></strong>
+            </div>
           </div>
         </div>
 
-        <aside class="hero-card" aria-label="Academic Snapshot">
-          <div class="profile-header">
-            <img src="assets/profile.jpg" alt="Sanjid Alam — Undergraduate CSE Student at RUET" class="profile-photo" />
-            <div>
-              <h2 class="card-title">Academic Snapshot</h2>
-              <p class="profile-role">CSE · RUET (2-2)</p>
+        <aside class="portrait-dossier" aria-label="Academic Snapshot">
+          <figure class="portrait-frame">
+            <img src="assets/profile.jpg" alt="Sanjid Alam — Undergraduate CSE Student at RUET" class="portrait-img" />
+            <figcaption class="portrait-caption">
+              <span>RUET · Dept. of CSE</span>
+              <span>ID: 2403057</span>
+            </figcaption>
+          </figure>
+
+          <div class="dossier-meta">
+            <div class="dossier-row">
+              <span>Academic Recognition</span>
+              <strong>Best Student of the Year 2024</strong>
+            </div>
+            <div class="dossier-row">
+              <span>1st Yr Even Sem</span>
+              <strong>3.95 CGPA Excellence Award</strong>
+            </div>
+            <div class="dossier-row">
+              <span>Science Fair (District)</span>
+              <strong>3rd Place · Project Presentation</strong>
             </div>
           </div>
-          <dl class="snapshot-list">
-            <div class="snapshot-item">
-              <dt>1st Year Even Sem CGPA</dt>
-              <dd class="highlight-metric">3.95 / 4.00</dd>
-            </div>
-            <div class="snapshot-item">
-              <dt>Current Standing</dt>
-              <dd>2nd Year, Even Semester</dd>
-            </div>
-            <div class="snapshot-item">
-              <dt>GitHub Activity</dt>
-              <dd>535+ Contributions · 13 Repos</dd>
-            </div>
-            <div class="snapshot-item">
-              <dt>Honors</dt>
-              <dd>Best Student 2024 · Olympiad Medalist</dd>
-            </div>
-          </dl>
-          <p class="snapshot-note">
-            Recognized by the Greater Cumilla Association, RUET for academic excellence in 1st Year Even Semester.
-          </p>
         </aside>
       </div>
     </section>
 
-    <!-- Research Vision & Teaching Philosophy -->
-    <section id="vision" class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Academic Mission</span>
-          <h2>Research Vision &amp; Teaching Philosophy</h2>
-          <p class="section-lead">
-            My long-term goal is to serve as a university faculty member and contribute original, globally recognized research in computer science—combining rigorous theoretical grounding with clear, empathetic mentorship.
-          </p>
+    <!-- 01 / Research Vision & Teaching Philosophy -->
+    <section id="vision" class="chapter">
+      <div class="container chapter-grid">
+        <div class="chapter-rail">
+          <span class="chapter-num">01 /</span>
+          <h2>Research Vision &amp; Teaching</h2>
+          <p class="rail-note">Long-term trajectory toward academia, mentorship, and original CS research.</p>
         </div>
 
-        <div class="two-col-grid">
-          <article class="info-card">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-            </div>
-            <h3>Research Trajectory</h3>
-            <p>
-              Currently strengthening my core in <strong>Algorithm Analysis</strong>, <strong>Data Structures</strong>, and <strong>Machine Learning &amp; Deep Learning</strong> (IEEE RUET Computer Society workshop). Through systematic problem-solving in C++ (NeetCode) and systems/web engineering, I am preparing for undergraduate research collaborations, peer-reviewed publications, and graduate study.
-            </p>
-            <ul class="tag-list">
-              <li>Algorithms &amp; Complexity</li>
-              <li>Machine Learning &amp; Deep Learning</li>
-              <li>Software &amp; Educational Systems</li>
-            </ul>
-          </article>
+        <div class="chapter-body">
+          <div class="editorial-split">
+            <article class="panel">
+              <span class="panel-tag">Research Focus</span>
+              <h3>From Algorithmic Rigor to Intelligent Systems</h3>
+              <p>
+                My academic focus centers on <strong>Algorithm Analysis</strong>, <strong>Data Structures</strong>, and <strong>Machine Learning &amp; Deep Learning</strong> (explored through the IEEE RUET Computer Society technical workshop). By pairing systematic C++ problem-solving with hands-on software engineering, I am preparing for undergraduate research collaborations and graduate study.
+              </p>
+              <div class="chip-row">
+                <span>Algorithms &amp; Complexity</span>
+                <span>Machine Learning</span>
+                <span>Deep Learning</span>
+                <span>Software Systems</span>
+              </div>
+            </article>
 
-          <article class="info-card">
-            <div class="card-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
-            </div>
-            <h3>Teaching &amp; Academic Leadership</h3>
-            <p>
-              Great teaching transforms complex ideas into lasting intuition. Having served as <strong>President of Student's Forum 2024</strong> and editorial contributor to the <em>Sampriti</em> publication, I actively build tools that support students and learners—including <code>exam-rank</code>, <code>study-desk</code>, <code>SKILLBRIDGE</code>, and <code>Students-Info-Management</code>.
-            </p>
-            <ul class="tag-list">
-              <li>Student Mentorship</li>
-              <li>Editorial &amp; Technical Writing</li>
-              <li>Academic Tooling</li>
-            </ul>
-          </article>
+            <article class="panel">
+              <span class="panel-tag">Pedagogy &amp; Leadership</span>
+              <h3>Teaching Through Clarity &amp; Tooling</h3>
+              <p>
+                Becoming an effective university teacher starts with helping peers learn today. Having served as <strong>President of Student's Forum 2024</strong> and editorial contributor to <em>Sampriti</em>, I design student-centered software—including <code>exam-rank</code>, <code>study-desk</code>, <code>SKILLBRIDGE</code>, and <code>Students-Info-Management</code>.
+              </p>
+              <div class="chip-row">
+                <span>Student Mentorship</span>
+                <span>Editorial Writing</span>
+                <span>Academic Utilities</span>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Education & Certifications -->
-    <section id="education" class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Academic Record</span>
-          <h2>Education &amp; Certifications</h2>
+    <!-- 02 / Education & Certifications -->
+    <section id="education" class="chapter">
+      <div class="container chapter-grid">
+        <div class="chapter-rail">
+          <span class="chapter-num">02 /</span>
+          <h2>Academic Record</h2>
+          <p class="rail-note">Formal education and verified technical certifications.</p>
         </div>
 
-        <div class="timeline">
-          <article class="timeline-item">
-            <div class="timeline-date">2024 – Present</div>
-            <div class="timeline-body">
-              <h3>Rajshahi University of Engineering &amp; Technology (RUET)</h3>
-              <p class="timeline-degree">Bachelor of Science (B.Sc.) in Computer Science and Engineering</p>
+        <div class="chapter-body">
+          <div class="ledger-list">
+            <article class="ledger-item">
+              <div class="ledger-date">2024 – Present</div>
+              <div class="ledger-content">
+                <h3>Rajshahi University of Engineering &amp; Technology (RUET)</h3>
+                <p class="ledger-sub">B.Sc. in Computer Science and Engineering · Current CGPA: 3.81</p>
+                <p>
+                  Currently in <strong>2nd Year, Even Semester</strong>. Awarded a <strong>Certificate of Excellence</strong> by the Greater Cumilla Association, RUET for achieving a <strong>3.95 CGPA</strong> in the 1st Year Even Semester.
+                </p>
+              </div>
+            </article>
+
+            <article class="ledger-item">
+              <div class="ledger-date">Feb 2023 – Jul 2024</div>
+              <div class="ledger-content">
+                <h3>Sonar Bangla College</h3>
+                <p class="ledger-sub">Higher Secondary Certificate (HSC), Science</p>
+                <p>
+                  Named <strong>The Best Student of the Year 2024</strong> (Science Department) with a <strong>100% Attendance Honor</strong>. Served as <strong>President, Student's Forum 2024</strong> and led Science Club teams.
+                </p>
+              </div>
+            </article>
+
+            <article class="ledger-item">
+              <div class="ledger-date">Jan 2020 – Apr 2022</div>
+              <div class="ledger-content">
+                <h3>Comilla Shikkha Board Govt. College</h3>
+                <p class="ledger-sub">Secondary School Certificate (SSC), Science</p>
+                <p>Graduated with <strong>GPA-5.00</strong>.</p>
+              </div>
+            </article>
+          </div>
+
+          <h3 class="subhead">Licenses &amp; Certifications</h3>
+          <div class="editorial-split">
+            <article class="panel compact">
+              <span class="panel-tag">Jul 2026 · Greater Cumilla Association, RUET</span>
+              <h4>Certificate of Excellence</h4>
+              <p>Recognized for academic excellence with a CGPA of 3.95 in the 1st Year Even Semester.</p>
+            </article>
+
+            <article class="panel compact">
+              <span class="panel-tag">Aug 2026 · IEEE CS (IEEE RUET Student Branch)</span>
+              <h4>Beyond Algorithms: Machine Learning &amp; Deep Learning</h4>
+              <p>Technical workshop on Machine Learning and Deep Learning concepts organized by IEEE RUET Computer Society SBC.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / Projects & Open Source -->
+    <section id="projects" class="chapter">
+      <div class="container chapter-grid">
+        <div class="chapter-rail">
+          <span class="chapter-num">03 /</span>
+          <h2>Selected Work</h2>
+          <p class="rail-note">Academic tools, algorithmic archives, and systems software from GitHub.</p>
+          <div class="filter-stack" role="tablist" aria-label="Filter projects by category">
+            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Projects (8)</button>
+            <button type="button" class="filter-btn" data-filter="academic" role="tab" aria-selected="false">Academic &amp; Algorithms</button>
+            <button type="button" class="filter-btn" data-filter="systems" role="tab" aria-selected="false">Systems (C / Java)</button>
+            <button type="button" class="filter-btn" data-filter="web" role="tab" aria-selected="false">Web &amp; Community</button>
+          </div>
+        </div>
+
+        <div class="chapter-body">
+          <div class="bento-grid" id="projects-grid">
+            <article class="project-tile featured" data-category="web">
+              <div class="tile-meta">
+                <span class="tile-lang">Web · Interactive Map</span>
+                <span>2026</span>
+              </div>
+              <h3>Sonar Bangla College Alumni Directory</h3>
               <p>
-                Currently in <strong>2nd Year, Even Semester</strong>. Recognized with a <strong>Certificate of Excellence</strong> for achieving a <strong>3.95 CGPA</strong> in the 1st Year Even Semester.
+                End-to-end community platform connecting alumni via an interactive location map, institution/batch/program filters, search &amp; sort, a "Memory Vault" for stories, dark mode, and verified member badges.
               </p>
-              <div class="mini-tags">
-                <span>Algorithm Analysis</span>
-                <span>Data Structures</span>
-                <span>Project Planning</span>
+              <a class="tile-link" href="https://github.com/sanjid-alam-2403057/college-alumni-directory" target="_blank" rel="noopener noreferrer">View Repository &nearr;</a>
+            </article>
+
+            <article class="project-tile featured" data-category="academic">
+              <div class="tile-meta">
+                <span class="tile-lang">TypeScript</span>
+                <span>2026</span>
+              </div>
+              <h3>exam-rank</h3>
+              <p>
+                Academic ranking and evaluation application built in TypeScript to organize, compare, and analyze student exam performance.
+              </p>
+              <a class="tile-link" href="https://github.com/sanjid-alam-2403057/exam-rank" target="_blank" rel="noopener noreferrer">View Repository &nearr;</a>
+            </article>
+
+            <article class="project-tile" data-category="academic">
+              <div class="tile-meta">
+                <span class="tile-lang">C++</span>
+                <span>2026</span>
+              </div>
+              <h3>neetcode-submissions</h3>
+              <p>
+                Structured C++ archive of NeetCode.io algorithmic and data-structure solutions focused on complexity analysis.
+              </p>
+              <a class="tile-link" href="https://github.com/sanjid-alam-2403057/neetcode-submissions" target="_blank" rel="noopener noreferrer">View Repository &nearr;</a>
+            </article>
+
+            <article class="project-tile" data-category="academic">
+              <div class="tile-meta">
+                <span class="tile-lang">MIT License</span>
+                <span>2026</span>
+              </div>
+              <h3>SKILLBRIDGE</h3>
+              <p>
+                Open-source student initiative aimed at bridging skill gaps and structured learning pathways.
+              </p>
+              <a class="tile-link" href="https://github.com/sanjid-alam-2403057/SKILLBRIDGE" target="_blank" rel="noopener noreferrer">View Repository &nearr;</a>
+            </article>
+
+            <article class="project-tile" data-category="systems">
+              <div class="tile-meta">
+                <span class="tile-lang">Java</span>
+                <span>2026</span>
+              </div>
+              <h3>TrainTracker</h3>
+              <p>
+                Java application designed to manage transit schedules, routes, and train tracking workflows.
+              </p>
+              <a class="tile-link" href="https://github.com/sanjid-alam-2403057/TrainTracker" target="_blank" rel="noopener noreferrer">View Repository &nearr;</a>
+            </article>
+
+            <article class="project-tile" data-category="systems">
+              <div class="tile-meta">
+                <span class="tile-lang">C</span>
+                <span>2025</span>
+              </div>
+              <h3>ScartchSecureSystem</h3>
+              <p>
+                Prepaid mobile recharge card management system in C with admin/user interfaces, sales tracking, and security controls.
+              </p>
+              <a class="tile-link" href="https://github.com/sanjid-alam-2403057/ScartchSecureSystem" target="_blank" rel="noopener noreferrer">View Repository &nearr;</a>
+            </article>
+
+            <article class="project-tile" data-category="systems">
+              <div class="tile-meta">
+                <span class="tile-lang">C · MIT</span>
+                <span>2025</span>
+              </div>
+              <h3>Students-Info-Management</h3>
+              <p>
+                Menu-driven student records management system in C for structured academic administration.
+              </p>
+              <a class="tile-link" href="https://github.com/sanjid-alam-2403057/Students-Info-Management" target="_blank" rel="noopener noreferrer">View Repository &nearr;</a>
+            </article>
+
+            <article class="project-tile" data-category="web">
+              <div class="tile-meta">
+                <span class="tile-lang">HTML / CSS</span>
+                <span>2026</span>
+              </div>
+              <h3>study-desk &amp; Web Archive</h3>
+              <p>
+                Focused web interfaces including <code>study-desk</code>, <code>school-alumni-directory</code>, <code>coaching</code>, and <code>rajshahi-mango-shop</code>.
+              </p>
+              <a class="tile-link" href="https://github.com/sanjid-alam-2403057?tab=repositories" target="_blank" rel="noopener noreferrer">All 13 Repositories &nearr;</a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / Honors, Awards & Leadership -->
+    <section id="honors" class="chapter">
+      <div class="container chapter-grid">
+        <div class="chapter-rail">
+          <span class="chapter-num">04 /</span>
+          <h2>Honors &amp; Leadership</h2>
+          <p class="rail-note">Academic distinctions, science fairs, and student governance.</p>
+        </div>
+
+        <div class="chapter-body">
+          <div class="honors-table">
+            <article class="honor-row">
+              <span class="honor-year">Jul 2026</span>
+              <div>
+                <h3>Certificate of Excellence (1st Year Even Sem CGPA 3.95)</h3>
+                <p>Greater Cumilla Association, RUET · Recognized for top-tier semester academic performance.</p>
+              </div>
+            </article>
+
+            <article class="honor-row">
+              <span class="honor-year">Jul 2024</span>
+              <div>
+                <h3>The Best Student of the Year &amp; 100% Attendance Honor</h3>
+                <p>Sonar Bangla College (Science Department) · Recognized for academic excellence and co-curricular leadership across two years.</p>
+              </div>
+            </article>
+
+            <article class="honor-row">
+              <span class="honor-year">May 2024</span>
+              <div>
+                <h3>3rd Place (Comilla District) — Project Presentation, Science Fair</h3>
+                <p>45th National Science &amp; Technology Week &amp; 8th National Science Olympiad Committee, Comilla · Team Lead.</p>
+              </div>
+            </article>
+
+            <article class="honor-row">
+              <span class="honor-year">Mar 2024</span>
+              <div>
+                <h3>1st Place — Bangabandhu Creative Talent Search Competition 2024</h3>
+                <p>Burichang Upazila Administration · Mathematics and Computer category.</p>
+              </div>
+            </article>
+
+            <article class="honor-row">
+              <span class="honor-year">Feb 2024</span>
+              <div>
+                <h3>1st Place — Science, Technology &amp; Environment Fair 2024</h3>
+                <p>Sonar Bangla College Science Club · Led the <em>"Sustainable Powerhouse"</em> project (1st among 12 stalls).</p>
+              </div>
+            </article>
+
+            <article class="honor-row">
+              <span class="honor-year">2024</span>
+              <div>
+                <h3>President, Student's Forum &amp; Editorial Lead (<em>Sampriti</em>)</h3>
+                <p>Sonar Bangla College (ID: 2024-4041) · Authored the editorial foreword for the student forum souvenir magazine.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / Skills -->
+    <section id="skills" class="chapter">
+      <div class="container chapter-grid">
+        <div class="chapter-rail">
+          <span class="chapter-num">05 /</span>
+          <h2>Capabilities</h2>
+          <p class="rail-note">Core languages, CS fundamentals, and academic practices.</p>
+        </div>
+
+        <div class="chapter-body">
+          <div class="skills-columns">
+            <div class="panel compact">
+              <span class="panel-tag">Languages</span>
+              <div class="chip-row">
+                <span>C</span>
+                <span>C++</span>
+                <span>Java</span>
+                <span>TypeScript</span>
+                <span>HTML5</span>
+                <span>CSS3</span>
               </div>
             </div>
-          </article>
 
-          <article class="timeline-item">
-            <div class="timeline-date">Feb 2023 – Jul 2024</div>
-            <div class="timeline-body">
-              <h3>Sonar Bangla College</h3>
-              <p class="timeline-degree">Higher Secondary Certificate (HSC), Science</p>
+            <div class="panel compact">
+              <span class="panel-tag">CS &amp; Research</span>
+              <div class="chip-row">
+                <span>Algorithm Analysis</span>
+                <span>Data Structures</span>
+                <span>Machine Learning (Foundations)</span>
+                <span>Deep Learning (Foundations)</span>
+                <span>NeetCode Problem Solving</span>
+              </div>
+            </div>
+
+            <div class="panel compact">
+              <span class="panel-tag">Engineering &amp; Leadership</span>
+              <div class="chip-row">
+                <span>Git &amp; GitHub</span>
+                <span>Project Planning</span>
+                <span>Technical &amp; Editorial Writing</span>
+                <span>Team Leadership</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 / Contact -->
+    <section id="contact" class="chapter chapter-last">
+      <div class="container chapter-grid">
+        <div class="chapter-rail">
+          <span class="chapter-num">06 /</span>
+          <h2>Connect</h2>
+          <p class="rail-note">Open to research collaboration, mentorship, and academic dialogue.</p>
+        </div>
+
+        <div class="chapter-body">
+          <div class="contact-card">
+            <div class="contact-copy">
+              <h3>Let's collaborate on research &amp; engineering.</h3>
               <p>
-                Awarded <strong>The Best Student of the Year 2024</strong> (Science Department) and <strong>100% Attendance Honor</strong>. Served as <strong>President, Student's Forum 2024</strong> and led district-level science fair teams.
+                Whether you are a faculty member, fellow researcher, or student builder, feel free to reach out directly.
               </p>
             </div>
-          </article>
 
-          <article class="timeline-item">
-            <div class="timeline-date">Jan 2020 – Apr 2022</div>
-            <div class="timeline-body">
-              <h3>Comilla Shikkha Board Govt. College</h3>
-              <p class="timeline-degree">Secondary School Certificate (SSC), Science</p>
-              <p>Graduated with <strong>Grade: GPA-5.00</strong>.</p>
+            <div class="contact-controls">
+              <div class="email-bar">
+                <code id="email-text">sanjid.cse.ruet@gmail.com</code>
+                <button type="button" class="btn btn-primary" id="copy-email-btn">Copy Email</button>
+              </div>
+              <div class="social-row">
+                <a href="mailto:sanjid.cse.ruet@gmail.com">Direct Email &nearr;</a>
+                <a href="https://github.com/sanjid-alam-2403057" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+                <a href="https://www.linkedin.com/in/sanjid-alam/" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+                <a href="https://www.facebook.com/SANJID.ALAM.SHADIN" target="_blank" rel="noopener noreferrer">Facebook &nearr;</a>
+              </div>
             </div>
-          </article>
-        </div>
-
-        <h3 class="subsection-title">Licenses &amp; Certifications</h3>
-        <div class="two-col-grid">
-          <article class="cert-card">
-            <div class="cert-meta">Issued Jul 2026 · Greater Cumilla Association, RUET</div>
-            <h4>Certificate of Excellence</h4>
-            <p>Recognized for academic excellence with a <strong>CGPA of 3.95</strong> in the 1st Year Even Semester.</p>
-          </article>
-
-          <article class="cert-card">
-            <div class="cert-meta">Issued Aug 2026 · IEEE Computer Society (IEEE RUET Student Branch)</div>
-            <h4>Beyond Algorithms: Machine Learning &amp; Deep Learning</h4>
-            <p>Technical workshop on Machine Learning and Deep Learning concepts organized by IEEE RUET Computer Society SBC.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects & Engineering -->
-    <section id="projects" class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Selected Work</span>
-          <h2>Projects &amp; Open Source</h2>
-          <p class="section-lead">
-            A selection of academic utilities, algorithmic archives, systems software, and community platforms from my GitHub.
-          </p>
-        </div>
-
-        <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
-          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All (8)</button>
-          <button type="button" class="filter-btn" data-filter="academic" role="tab" aria-selected="false">Academic &amp; Algorithms</button>
-          <button type="button" class="filter-btn" data-filter="systems" role="tab" aria-selected="false">Systems (C / Java)</button>
-          <button type="button" class="filter-btn" data-filter="web" role="tab" aria-selected="false">Web &amp; Community</button>
-        </div>
-
-        <div class="projects-grid" id="projects-grid">
-          <article class="project-card" data-category="web">
-            <div class="project-top">
-              <span class="project-lang">Web · CSS / JS</span>
-              <span class="project-year">2026</span>
-            </div>
-            <h3>Sonar Bangla College Alumni Directory</h3>
-            <p>
-              End-to-end community platform connecting alumni with an interactive location map, batch/institution/program filters, search &amp; sort, a "Memory Vault" for stories, dark mode, and verified member badges.
-            </p>
-            <div class="project-links">
-              <a href="https://github.com/sanjid-alam-2403057/college-alumni-directory" target="_blank" rel="noopener noreferrer">GitHub Repo &rarr;</a>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="academic">
-            <div class="project-top">
-              <span class="project-lang">TypeScript</span>
-              <span class="project-year">2026</span>
-            </div>
-            <h3>exam-rank</h3>
-            <p>
-              Academic ranking and evaluation tool built in TypeScript to organize, compare, and analyze student exam performance.
-            </p>
-            <div class="project-links">
-              <a href="https://github.com/sanjid-alam-2403057/exam-rank" target="_blank" rel="noopener noreferrer">GitHub Repo &rarr;</a>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="academic">
-            <div class="project-top">
-              <span class="project-lang">C++</span>
-              <span class="project-year">2026</span>
-            </div>
-            <h3>neetcode-submissions</h3>
-            <p>
-              Structured archive of NeetCode.io algorithmic and data-structure problem solutions in C++, focused on time/space complexity mastery.
-            </p>
-            <div class="project-links">
-              <a href="https://github.com/sanjid-alam-2403057/neetcode-submissions" target="_blank" rel="noopener noreferrer">GitHub Repo &rarr;</a>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="academic">
-            <div class="project-top">
-              <span class="project-lang">MIT License</span>
-              <span class="project-year">2026</span>
-            </div>
-            <h3>SKILLBRIDGE</h3>
-            <p>
-              Open-source initiative aimed at bridging skill gaps and structured learning pathways for students and peers.
-            </p>
-            <div class="project-links">
-              <a href="https://github.com/sanjid-alam-2403057/SKILLBRIDGE" target="_blank" rel="noopener noreferrer">GitHub Repo &rarr;</a>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="systems">
-            <div class="project-top">
-              <span class="project-lang">Java</span>
-              <span class="project-year">2026</span>
-            </div>
-            <h3>TrainTracker</h3>
-            <p>
-              Java-based transit tracking application designed to manage schedules, routes, and real-time train status workflows.
-            </p>
-            <div class="project-links">
-              <a href="https://github.com/sanjid-alam-2403057/TrainTracker" target="_blank" rel="noopener noreferrer">GitHub Repo &rarr;</a>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="systems">
-            <div class="project-top">
-              <span class="project-lang">C</span>
-              <span class="project-year">2025</span>
-            </div>
-            <h3>ScartchSecureSystem</h3>
-            <p>
-              Prepaid card management system for mobile recharging in C featuring separate admin and user interfaces, sales tracking, and security controls.
-            </p>
-            <div class="project-links">
-              <a href="https://github.com/sanjid-alam-2403057/ScartchSecureSystem" target="_blank" rel="noopener noreferrer">GitHub Repo &rarr;</a>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="systems">
-            <div class="project-top">
-              <span class="project-lang">C · MIT</span>
-              <span class="project-year">2025</span>
-            </div>
-            <h3>Students-Info-Management</h3>
-            <p>
-              Menu-driven student records management system written in C for reliable structured storage and academic administration.
-            </p>
-            <div class="project-links">
-              <a href="https://github.com/sanjid-alam-2403057/Students-Info-Management" target="_blank" rel="noopener noreferrer">GitHub Repo &rarr;</a>
-            </div>
-          </article>
-
-          <article class="project-card" data-category="web">
-            <div class="project-top">
-              <span class="project-lang">HTML / CSS</span>
-              <span class="project-year">2026</span>
-            </div>
-            <h3>study-desk &amp; Community Web</h3>
-            <p>
-              Focused web interfaces including <code>study-desk</code>, <code>school-alumni-directory</code>, <code>coaching</code>, and <code>rajshahi-mango-shop</code>.
-            </p>
-            <div class="project-links">
-              <a href="https://github.com/sanjid-alam-2403057/study-desk" target="_blank" rel="noopener noreferrer">study-desk &rarr;</a>
-              <a href="https://github.com/sanjid-alam-2403057?tab=repositories" target="_blank" rel="noopener noreferrer">All 13 Repos &rarr;</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Honors, Awards & Leadership -->
-    <section id="honors" class="section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Recognition</span>
-          <h2>Honors, Awards &amp; Leadership</h2>
-        </div>
-
-        <div class="honors-grid">
-          <article class="honor-card">
-            <span class="honor-badge">Jul 2026</span>
-            <h3>Certificate of Excellence (CGPA 3.95)</h3>
-            <p class="honor-org">Greater Cumilla Association, RUET</p>
-            <p>Recognized for outstanding academic performance in the 1st Year Even Semester at RUET.</p>
-          </article>
-
-          <article class="honor-card">
-            <span class="honor-badge">Jul 2024</span>
-            <h3>The Best Student of the Year &amp; 100% Attendance</h3>
-            <p class="honor-org">Sonar Bangla College (Science Department)</p>
-            <p>Selected as Best Student of the Year for academic excellence and co-curricular leadership, alongside a 100% attendance honor across two years.</p>
-          </article>
-
-          <article class="honor-card">
-            <span class="honor-badge">May 2024</span>
-            <h3>8th National Science Olympiad — 3rd Place (District)</h3>
-            <p class="honor-org">45th National Science &amp; Technology Week, Comilla</p>
-            <p>Led the Sonar Bangla College team to 3rd place in Comilla District in Project Presentation at the Science Fair.</p>
-          </article>
-
-          <article class="honor-card">
-            <span class="honor-badge">Mar 2024</span>
-            <h3>Bangabandhu Creative Talent Search — 1st Place</h3>
-            <p class="honor-org">Burichang Upazila Administration</p>
-            <p>Stood 1st in Burichang Upazila in the Mathematics and Computer category.</p>
-          </article>
-
-          <article class="honor-card">
-            <span class="honor-badge">Feb 2024</span>
-            <h3>1st Place — Science, Technology &amp; Environment Fair</h3>
-            <p class="honor-org">Sonar Bangla College Science Club</p>
-            <p>Won 1st place among 12 departmental stalls with the <em>"Sustainable Powerhouse"</em> project.</p>
-          </article>
-
-          <article class="honor-card">
-            <span class="honor-badge">2024</span>
-            <h3>President, Student's Forum &amp; Editorial Lead</h3>
-            <p class="honor-org">Sonar Bangla College · <em>Sampriti</em> Publication</p>
-            <p>Led the Student's Forum 2024 (ID: 2024-4041) and authored the editorial foreword for the college souvenir magazine <em>Sampriti</em>.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills -->
-    <section id="skills" class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Capabilities</span>
-          <h2>Technical &amp; Academic Skills</h2>
-        </div>
-
-        <div class="skills-grid">
-          <div class="skill-group">
-            <h3>Programming Languages</h3>
-            <div class="skill-pills">
-              <span>C</span>
-              <span>C++</span>
-              <span>Java</span>
-              <span>TypeScript</span>
-              <span>HTML5</span>
-              <span>CSS3</span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <h3>Computer Science &amp; Research</h3>
-            <div class="skill-pills">
-              <span>Algorithm Analysis</span>
-              <span>Data Structures</span>
-              <span>Machine Learning (Foundations)</span>
-              <span>Deep Learning (Foundations)</span>
-              <span>Problem Solving (NeetCode)</span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <h3>Engineering &amp; Leadership</h3>
-            <div class="skill-pills">
-              <span>Git &amp; GitHub</span>
-              <span>Project Planning</span>
-              <span>Technical &amp; Editorial Writing</span>
-              <span>Team Leadership</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" class="section">
-      <div class="container contact-box">
-        <div>
-          <span class="section-tag">Connect</span>
-          <h2>Open to Research Collaboration &amp; Mentorship</h2>
-          <p>
-            I welcome opportunities to collaborate with professors, research labs, and fellow students on algorithms, machine learning, and educational software.
-          </p>
-        </div>
-
-        <div class="contact-actions">
-          <div class="email-copy-row">
-            <code id="email-text">sanjid.cse.ruet@gmail.com</code>
-            <button type="button" class="btn btn-primary" id="copy-email-btn">Copy Email</button>
-          </div>
-
-          <div class="social-links">
-            <a href="mailto:sanjid.cse.ruet@gmail.com">Email</a>
-            <a href="https://github.com/sanjid-alam-2403057" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://www.linkedin.com/in/sanjid-alam/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="https://www.facebook.com/SANJID.ALAM.SHADIN" target="_blank" rel="noopener noreferrer">Facebook</a>
           </div>
         </div>
       </div>
@@ -509,7 +512,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; <span id="current-year"></span> Sanjid Alam · Undergraduate CSE Student, RUET</p>
+      <span>&copy; <span id="current-year"></span> Sanjid Alam · Dept. of CSE, RUET</span>
       <a href="#top">Back to top &uarr;</a>
     </div>
   </footer>
