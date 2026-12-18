@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sanjid Alam — CSE Undergraduate &amp; Aspiring Researcher · RUET</title>
-  <meta name="description" content="Academic monograph and engineering portfolio of Sanjid Alam, Computer Science &amp; Engineering undergraduate at RUET. Aspiring university educator and researcher." />
+  <meta name="description" content="Academic dossier and engineering portfolio of Sanjid Alam, Computer Science &amp; Engineering undergraduate at RUET. Aspiring university educator and researcher." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -18,9 +18,16 @@
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="Sanjid Alam Home">
-        <span class="brand-index">2403057</span>
-        <span class="brand-divider" aria-hidden="true">/</span>
-        <span class="brand-name">Sanjid Alam</span>
+        <span class="brand-seal" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </span>
+        <span class="brand-meta">
+          <strong>Sanjid Alam</strong>
+          <small>RUET · CSE 2403057</small>
+        </span>
       </a>
 
       <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
@@ -33,8 +40,8 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="icon-btn" id="print-cv-btn" title="Print / Save as Academic CV" aria-label="Print Academic CV">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" class="action-pill" id="print-cv-btn" title="Print / Save as Academic CV" aria-label="Print Academic CV">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 6 2 18 2 18 9"></polyline>
             <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
             <rect x="6" y="14" width="12" height="8"></rect>
@@ -42,7 +49,7 @@
           <span>Print CV</span>
         </button>
 
-        <button type="button" class="icon-btn" id="theme-toggle" title="Toggle dark/light theme" aria-label="Toggle color theme">
+        <button type="button" class="action-pill icon-only" id="theme-toggle" title="Toggle dark/light theme" aria-label="Toggle color theme">
           <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -70,11 +77,35 @@
   <main id="main-content">
     <!-- Hero Dossier -->
     <section class="hero">
+      <!-- Subtle Algorithmic Graph Backdrop -->
+      <svg class="hero-graph" viewBox="0 0 800 500" fill="none" aria-hidden="true">
+        <g stroke="currentColor" stroke-opacity="0.12" stroke-width="1">
+          <line x1="120" y1="80" x2="310" y2="140" />
+          <line x1="310" y1="140" x2="520" y2="90" />
+          <line x1="520" y1="90" x2="680" y2="210" />
+          <line x1="310" y1="140" x2="410" y2="300" />
+          <line x1="410" y1="300" x2="680" y2="210" />
+          <line x1="120" y1="80" x2="210" y2="340" />
+          <line x1="210" y1="340" x2="410" y2="300" />
+          <line x1="410" y1="300" x2="590" y2="410" />
+          <line x1="680" y1="210" x2="590" y2="410" />
+        </g>
+        <g fill="currentColor" fill-opacity="0.22">
+          <circle cx="120" cy="80" r="4" />
+          <circle cx="310" cy="140" r="5" />
+          <circle cx="520" cy="90" r="4" />
+          <circle cx="680" cy="210" r="5" />
+          <circle cx="410" cy="300" r="6" />
+          <circle cx="210" cy="340" r="4" />
+          <circle cx="590" cy="410" r="4" />
+        </g>
+      </svg>
+
       <div class="container hero-layout">
         <div class="hero-main">
           <div class="kicker">
-            <span class="kicker-dot" aria-hidden="true"></span>
-            ACADEMIC DOSSIER · 2ND YEAR EVEN SEMESTER
+            <span class="kicker-pulse" aria-hidden="true"></span>
+            <span>ACADEMIC DOSSIER · 2ND YEAR EVEN SEMESTER</span>
           </div>
 
           <h1>
@@ -89,10 +120,34 @@
           </p>
 
           <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">Explore Selected Work &darr;</a>
-            <a href="https://github.com/sanjid-alam-2403057" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub</a>
-            <a href="https://www.linkedin.com/in/sanjid-alam/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn</a>
-            <a href="mailto:sanjid.cse.ruet@gmail.com" class="btn btn-ghost">Email</a>
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore Selected Work</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="https://github.com/sanjid-alam-2403057" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <a href="https://www.linkedin.com/in/sanjid-alam/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+            <a href="mailto:sanjid.cse.ruet@gmail.com" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <span>Email</span>
+            </a>
           </div>
 
           <!-- Editorial Metrics Strip -->
@@ -127,7 +182,7 @@
 
           <div class="dossier-meta">
             <div class="dossier-row">
-              <span>Academic Recognition</span>
+              <span>Academic Honor</span>
               <strong>Best Student of the Year 2024</strong>
             </div>
             <div class="dossier-row">
@@ -144,7 +199,7 @@
     </section>
 
     <!-- 01 / Research Vision & Teaching Philosophy -->
-    <section id="vision" class="chapter">
+    <section id="vision" class="chapter reveal">
       <div class="container chapter-grid">
         <div class="chapter-rail">
           <span class="chapter-num">01 /</span>
@@ -155,7 +210,12 @@
         <div class="chapter-body">
           <div class="editorial-split">
             <article class="panel">
-              <span class="panel-tag">Research Focus</span>
+              <div class="panel-head">
+                <span class="panel-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+                </span>
+                <span class="panel-tag">Research Focus</span>
+              </div>
               <h3>From Algorithmic Rigor to Intelligent Systems</h3>
               <p>
                 My academic focus centers on <strong>Algorithm Analysis</strong>, <strong>Data Structures</strong>, and <strong>Machine Learning &amp; Deep Learning</strong> (explored through the IEEE RUET Computer Society technical workshop). By pairing systematic C++ problem-solving with hands-on software engineering, I am preparing for undergraduate research collaborations and graduate study.
@@ -169,7 +229,12 @@
             </article>
 
             <article class="panel">
-              <span class="panel-tag">Pedagogy &amp; Leadership</span>
+              <div class="panel-head">
+                <span class="panel-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                </span>
+                <span class="panel-tag">Pedagogy &amp; Leadership</span>
+              </div>
               <h3>Teaching Through Clarity &amp; Tooling</h3>
               <p>
                 Becoming an effective university teacher starts with helping peers learn today. Having served as <strong>President of Student's Forum 2024</strong> and editorial contributor to <em>Sampriti</em>, I design student-centered software—including <code>exam-rank</code>, <code>study-desk</code>, <code>SKILLBRIDGE</code>, and <code>Students-Info-Management</code>.
@@ -181,12 +246,31 @@
               </div>
             </article>
           </div>
+
+          <!-- Academic Trajectory Roadmap -->
+          <div class="roadmap-bar" aria-label="Academic Trajectory">
+            <div class="roadmap-step active">
+              <span class="step-phase">Phase I · Present</span>
+              <strong>Core CS &amp; Systems</strong>
+              <p>Algorithms, Data Structures, C/C++/Java, and 3.81 CGPA foundation at RUET.</p>
+            </div>
+            <div class="roadmap-step">
+              <span class="step-phase">Phase II · 3rd–4th Year</span>
+              <strong>Undergraduate Research</strong>
+              <p>Faculty-mentored ML/Algorithms research, thesis work, and peer-reviewed publications.</p>
+            </div>
+            <div class="roadmap-step">
+              <span class="step-phase">Phase III · Future</span>
+              <strong>Faculty &amp; Researcher</strong>
+              <p>Graduate study, university teaching, and leading high-impact research labs.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- 02 / Education & Certifications -->
-    <section id="education" class="chapter">
+    <section id="education" class="chapter reveal">
       <div class="container chapter-grid">
         <div class="chapter-rail">
           <span class="chapter-num">02 /</span>
@@ -247,17 +331,29 @@
     </section>
 
     <!-- 03 / Projects & Open Source -->
-    <section id="projects" class="chapter">
+    <section id="projects" class="chapter reveal">
       <div class="container chapter-grid">
         <div class="chapter-rail">
           <span class="chapter-num">03 /</span>
           <h2>Selected Work</h2>
           <p class="rail-note">Academic tools, algorithmic archives, and systems software from GitHub.</p>
           <div class="filter-stack" role="tablist" aria-label="Filter projects by category">
-            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Projects (8)</button>
-            <button type="button" class="filter-btn" data-filter="academic" role="tab" aria-selected="false">Academic &amp; Algorithms</button>
-            <button type="button" class="filter-btn" data-filter="systems" role="tab" aria-selected="false">Systems (C / Java)</button>
-            <button type="button" class="filter-btn" data-filter="web" role="tab" aria-selected="false">Web &amp; Community</button>
+            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
+              <span>All Projects</span>
+              <span class="filter-count">8</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="academic" role="tab" aria-selected="false">
+              <span>Academic &amp; Algorithms</span>
+              <span class="filter-count">3</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="systems" role="tab" aria-selected="false">
+              <span>Systems (C / Java)</span>
+              <span class="filter-count">3</span>
+            </button>
+            <button type="button" class="filter-btn" data-filter="web" role="tab" aria-selected="false">
+              <span>Web &amp; Community</span>
+              <span class="filter-count">2</span>
+            </button>
           </div>
         </div>
 
@@ -265,98 +361,122 @@
           <div class="bento-grid" id="projects-grid">
             <article class="project-tile featured" data-category="web">
               <div class="tile-meta">
-                <span class="tile-lang">Web · Interactive Map</span>
+                <span class="tile-lang"><i class="lang-dot dot-web" aria-hidden="true"></i>Web · Interactive Map</span>
                 <span>2026</span>
               </div>
               <h3>Sonar Bangla College Alumni Directory</h3>
               <p>
                 End-to-end community platform connecting alumni via an interactive location map, institution/batch/program filters, search &amp; sort, a "Memory Vault" for stories, dark mode, and verified member badges.
               </p>
-              <a class="tile-link" href="https://github.com/sanjid-alam-2403057/college-alumni-directory" target="_blank" rel="noopener noreferrer">View Repository &nearr;</a>
+              <a class="tile-link" href="https://github.com/sanjid-alam-2403057/college-alumni-directory" target="_blank" rel="noopener noreferrer">
+                <span>View Repository</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
             </article>
 
             <article class="project-tile featured" data-category="academic">
               <div class="tile-meta">
-                <span class="tile-lang">TypeScript</span>
+                <span class="tile-lang"><i class="lang-dot dot-ts" aria-hidden="true"></i>TypeScript</span>
                 <span>2026</span>
               </div>
               <h3>exam-rank</h3>
               <p>
                 Academic ranking and evaluation application built in TypeScript to organize, compare, and analyze student exam performance.
               </p>
-              <a class="tile-link" href="https://github.com/sanjid-alam-2403057/exam-rank" target="_blank" rel="noopener noreferrer">View Repository &nearr;</a>
+              <a class="tile-link" href="https://github.com/sanjid-alam-2403057/exam-rank" target="_blank" rel="noopener noreferrer">
+                <span>View Repository</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
             </article>
 
             <article class="project-tile" data-category="academic">
               <div class="tile-meta">
-                <span class="tile-lang">C++</span>
+                <span class="tile-lang"><i class="lang-dot dot-cpp" aria-hidden="true"></i>C++</span>
                 <span>2026</span>
               </div>
               <h3>neetcode-submissions</h3>
               <p>
                 Structured C++ archive of NeetCode.io algorithmic and data-structure solutions focused on complexity analysis.
               </p>
-              <a class="tile-link" href="https://github.com/sanjid-alam-2403057/neetcode-submissions" target="_blank" rel="noopener noreferrer">View Repository &nearr;</a>
+              <a class="tile-link" href="https://github.com/sanjid-alam-2403057/neetcode-submissions" target="_blank" rel="noopener noreferrer">
+                <span>View Repository</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
             </article>
 
             <article class="project-tile" data-category="academic">
               <div class="tile-meta">
-                <span class="tile-lang">MIT License</span>
+                <span class="tile-lang"><i class="lang-dot dot-mit" aria-hidden="true"></i>MIT License</span>
                 <span>2026</span>
               </div>
               <h3>SKILLBRIDGE</h3>
               <p>
                 Open-source student initiative aimed at bridging skill gaps and structured learning pathways.
               </p>
-              <a class="tile-link" href="https://github.com/sanjid-alam-2403057/SKILLBRIDGE" target="_blank" rel="noopener noreferrer">View Repository &nearr;</a>
+              <a class="tile-link" href="https://github.com/sanjid-alam-2403057/SKILLBRIDGE" target="_blank" rel="noopener noreferrer">
+                <span>View Repository</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
             </article>
 
             <article class="project-tile" data-category="systems">
               <div class="tile-meta">
-                <span class="tile-lang">Java</span>
+                <span class="tile-lang"><i class="lang-dot dot-java" aria-hidden="true"></i>Java</span>
                 <span>2026</span>
               </div>
               <h3>TrainTracker</h3>
               <p>
                 Java application designed to manage transit schedules, routes, and train tracking workflows.
               </p>
-              <a class="tile-link" href="https://github.com/sanjid-alam-2403057/TrainTracker" target="_blank" rel="noopener noreferrer">View Repository &nearr;</a>
+              <a class="tile-link" href="https://github.com/sanjid-alam-2403057/TrainTracker" target="_blank" rel="noopener noreferrer">
+                <span>View Repository</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
             </article>
 
             <article class="project-tile" data-category="systems">
               <div class="tile-meta">
-                <span class="tile-lang">C</span>
+                <span class="tile-lang"><i class="lang-dot dot-c" aria-hidden="true"></i>C</span>
                 <span>2025</span>
               </div>
               <h3>ScartchSecureSystem</h3>
               <p>
                 Prepaid mobile recharge card management system in C with admin/user interfaces, sales tracking, and security controls.
               </p>
-              <a class="tile-link" href="https://github.com/sanjid-alam-2403057/ScartchSecureSystem" target="_blank" rel="noopener noreferrer">View Repository &nearr;</a>
+              <a class="tile-link" href="https://github.com/sanjid-alam-2403057/ScartchSecureSystem" target="_blank" rel="noopener noreferrer">
+                <span>View Repository</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
             </article>
 
             <article class="project-tile" data-category="systems">
               <div class="tile-meta">
-                <span class="tile-lang">C · MIT</span>
+                <span class="tile-lang"><i class="lang-dot dot-c" aria-hidden="true"></i>C · MIT</span>
                 <span>2025</span>
               </div>
               <h3>Students-Info-Management</h3>
               <p>
                 Menu-driven student records management system in C for structured academic administration.
               </p>
-              <a class="tile-link" href="https://github.com/sanjid-alam-2403057/Students-Info-Management" target="_blank" rel="noopener noreferrer">View Repository &nearr;</a>
+              <a class="tile-link" href="https://github.com/sanjid-alam-2403057/Students-Info-Management" target="_blank" rel="noopener noreferrer">
+                <span>View Repository</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
             </article>
 
             <article class="project-tile" data-category="web">
               <div class="tile-meta">
-                <span class="tile-lang">HTML / CSS</span>
+                <span class="tile-lang"><i class="lang-dot dot-web" aria-hidden="true"></i>HTML / CSS</span>
                 <span>2026</span>
               </div>
               <h3>study-desk &amp; Web Archive</h3>
               <p>
                 Focused web interfaces including <code>study-desk</code>, <code>school-alumni-directory</code>, <code>coaching</code>, and <code>rajshahi-mango-shop</code>.
               </p>
-              <a class="tile-link" href="https://github.com/sanjid-alam-2403057?tab=repositories" target="_blank" rel="noopener noreferrer">All 13 Repositories &nearr;</a>
+              <a class="tile-link" href="https://github.com/sanjid-alam-2403057?tab=repositories" target="_blank" rel="noopener noreferrer">
+                <span>All 13 Repositories</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </a>
             </article>
           </div>
         </div>
@@ -364,7 +484,7 @@
     </section>
 
     <!-- 04 / Honors, Awards & Leadership -->
-    <section id="honors" class="chapter">
+    <section id="honors" class="chapter reveal">
       <div class="container chapter-grid">
         <div class="chapter-rail">
           <span class="chapter-num">04 /</span>
@@ -427,7 +547,7 @@
     </section>
 
     <!-- 05 / Skills -->
-    <section id="skills" class="chapter">
+    <section id="skills" class="chapter reveal">
       <div class="container chapter-grid">
         <div class="chapter-rail">
           <span class="chapter-num">05 /</span>
@@ -475,7 +595,7 @@
     </section>
 
     <!-- 06 / Contact -->
-    <section id="contact" class="chapter chapter-last">
+    <section id="contact" class="chapter chapter-last reveal">
       <div class="container chapter-grid">
         <div class="chapter-rail">
           <span class="chapter-num">06 /</span>
@@ -495,7 +615,10 @@
             <div class="contact-controls">
               <div class="email-bar">
                 <code id="email-text">sanjid.cse.ruet@gmail.com</code>
-                <button type="button" class="btn btn-primary" id="copy-email-btn">Copy Email</button>
+                <button type="button" class="btn btn-primary btn-sm" id="copy-email-btn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  <span>Copy Email</span>
+                </button>
               </div>
               <div class="social-row">
                 <a href="mailto:sanjid.cse.ruet@gmail.com">Direct Email &nearr;</a>
@@ -513,7 +636,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>&copy; <span id="current-year"></span> Sanjid Alam · Dept. of CSE, RUET</span>
-      <a href="#top">Back to top &uarr;</a>
+      <a href="#top" class="back-top-link">Back to top &uarr;</a>
     </div>
   </footer>
 

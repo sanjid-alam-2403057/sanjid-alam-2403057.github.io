@@ -72,18 +72,38 @@
 
   // Copy email to clipboard
   if (copyEmailBtn && emailText) {
+    const labelSpan = copyEmailBtn.querySelector("span") || copyEmailBtn;
     copyEmailBtn.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(emailText.textContent.trim());
-        const original = copyEmailBtn.textContent;
-        copyEmailBtn.textContent = "Copied!";
+        const original = labelSpan.textContent;
+        labelSpan.textContent = "Copied!";
         setTimeout(() => {
-          copyEmailBtn.textContent = original;
+          labelSpan.textContent = original;
         }, 1800);
       } catch {
-        copyEmailBtn.textContent = "Select & Copy";
+        labelSpan.textContent = "Select & Copy";
       }
     });
+  }
+
+  // Reveal chapters smoothly on scroll
+  const revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    revealEls.forEach((el) => revealObserver.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add("is-visible"));
   }
 
   // Highlight active navigation link on scroll
