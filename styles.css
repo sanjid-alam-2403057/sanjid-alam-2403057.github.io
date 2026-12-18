@@ -985,7 +985,7 @@ code {
   background: var(--surface);
   padding: 0.5rem 0.65rem;
   border-radius: 8px;
-  margin-bottom: 1rem;
+  margin-bottom: 0.65rem;
 }
 
 .email-bar code {
@@ -993,6 +993,44 @@ code {
   color: var(--text);
   padding: 0;
   font-size: 0.88rem;
+}
+
+.phone-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.84rem;
+}
+
+.phone-label {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.phone-bar code {
+  background: transparent;
+  color: var(--text);
+  padding: 0;
+  font-weight: 600;
+}
+
+.phone-links {
+  display: inline-flex;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.cv-print-only {
+  display: none;
 }
 
 .social-row {
@@ -1107,51 +1145,127 @@ code {
   }
 }
 
-/* Print / Academic CV Mode */
+/* Print / Academic CV Mode (LaTeX-inspired A4 layout) */
+@page {
+  size: A4;
+  margin: 13mm 15mm;
+}
+
 @media print {
   .read-progress,
-  .hero-graph,
   .site-header,
-  .filter-stack,
-  .hero-actions,
-  #copy-email-btn,
-  .site-footer a {
+  main,
+  .site-footer {
     display: none !important;
   }
 
   body {
-    background: #fff;
-    color: #000;
-    font-size: 10.5pt;
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 10pt;
+    line-height: 1.38;
   }
 
-  .hero,
-  .chapter {
-    padding: 1rem 0;
-    background-image: none;
+  .cv-print-only {
+    display: block !important;
   }
 
-  .chapter-grid {
-    grid-template-columns: 180px 1fr;
-    gap: 1.5rem;
+  .cv-header {
+    text-align: center;
+    border-bottom: 1.5px solid #111111;
+    padding-bottom: 8px;
+    margin-bottom: 11px;
   }
 
-  .chapter-rail {
-    position: static;
+  .cv-header h1 {
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 20pt;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin: 0 0 4px;
+    color: #000000;
   }
 
-  .reveal {
-    opacity: 1 !important;
-    transform: none !important;
+  .cv-affiliation {
+    margin: 0 0 4px;
+    font-size: 9.8pt;
+    color: #222222;
   }
 
-  .panel,
-  .project-tile,
-  .ledger-list,
-  .honors-table,
-  .contact-card,
-  .roadmap-step {
-    box-shadow: none;
+  .cv-contact-line {
+    margin: 0;
+    font-size: 9pt;
+    color: #111111;
+  }
+
+  .cv-section {
+    margin-bottom: 10px;
     break-inside: avoid;
+  }
+
+  .cv-section h2 {
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 11pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid #222222;
+    padding-bottom: 2px;
+    margin: 0 0 6px;
+    color: #000000;
+  }
+
+  .cv-section p {
+    margin: 0 0 4px;
+  }
+
+  .cv-entry {
+    margin-bottom: 6px;
+  }
+
+  .cv-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .cv-row strong {
+    font-weight: 700;
+  }
+
+  .cv-subrow {
+    display: flex;
+    justify-content: space-between;
+    font-style: italic;
+    font-size: 9.5pt;
+    color: #222222;
+    margin-bottom: 2px;
+  }
+
+  .cv-entry ul,
+  .cv-list {
+    margin: 2px 0 0 16px;
+    padding: 0;
+  }
+
+  .cv-list li,
+  .cv-entry li {
+    margin-bottom: 4px;
+  }
+
+  .cv-print-only code {
+    background: transparent;
+    color: #111111;
+    padding: 0;
+    font-family: "Consolas", monospace;
+    font-size: 8.6pt;
+  }
+
+  .cv-skills-line {
+    margin: 0;
+    line-height: 1.45;
   }
 }
