@@ -1,10 +1,13 @@
 (() => {
   // Master switches for the Visitor Welcome Check-In:
   // - Set `enabled: false` when you graduate or become a teacher to disable the gate.
-  // - Set `allowSkip: true` whenever you want to show the "Skip" button.
+  // - Set `allowSkip: true` to show the Skip button.
+  // - Set `playfulSkip: true` to make Skip dodge on hover (laptop) & tap (mobile);
+  //   set `playfulSkip: false` when you want Skip to actually let visitors bypass.
   const VISITOR_GATE_CONFIG = {
     enabled: true,
-    allowSkip: false,
+    allowSkip: true,
+    playfulSkip: true,
     endpoint: "https://formsubmit.co/ajax/sanjid.cse.ruet@gmail.com"
   };
 
@@ -97,7 +100,66 @@
 
   if (vgSkip) {
     vgSkip.hidden = !VISITOR_GATE_CONFIG.allowSkip;
-    vgSkip.addEventListener("click", () => {
+    const vgCard = visitorGate ? visitorGate.querySelector(".vg-card") : null;
+    const teaseLabels = [
+      "Nice try!",
+      "Say hi first!",
+      "Too slow!",
+      "Catch me!",
+      "Just 15 sec!"
+    ];
+    let dodgeCount = 0;
+    let lastX = 0;
+    let lastY = 0;
+
+    const dodgeSkipButton = () => {
+      if (!vgCard) return;
+      const cardRect = vgCard.getBoundingClientRect();
+      const btnRect = vgSkip.getBoundingClientRect();
+
+      // Natural un-transformed position relative to card
+      const baseLeft = btnRect.left - cardRect.left - lastX;
+      const baseTop = btnRect.top - cardRect.top - lastY;
+
+      const pad = 16;
+      const minX = pad - baseLeft;
+      const maxX = cardRect.width - btnRect.width - pad - baseLeft;
+      const minY = pad - baseTop;
+      const maxY = Math.min(180, cardRect.height - btnRect.height - pad - baseTop);
+
+      // Pick a new spot noticeably away from the current spot
+      let nextX = lastX;
+      let nextY = lastY;
+      for (let attempt = 0; attempt < 6; attempt++) {
+        const candidateX = minX + Math.random() * Math.max(0, maxX - minX);
+        const candidateY = minY + Math.random() * Math.max(0, maxY - minY);
+        if (Math.hypot(candidateX - lastX, candidateY - lastY) > 65 || attempt === 5) {
+          nextX = Math.round(candidateX);
+          nextY = Math.round(candidateY);
+          break;
+        }
+      }
+
+      lastX = nextX;
+      lastY = nextY;
+      vgSkip.classList.add("dodged");
+      vgSkip.textContent = teaseLabels[dodgeCount % teaseLabels.length];
+      vgSkip.style.transform = `translate(${nextX}px, ${nextY}px)`;
+      dodgeCount++;
+    };
+
+    vgSkip.addEventListener("pointerenter", (e) => {
+      if (VISITOR_GATE_CONFIG.playfulSkip && e.pointerType === "mouse") {
+        dodgeSkipButton();
+      }
+    });
+
+    vgSkip.addEventListener("click", (e) => {
+      if (VISITOR_GATE_CONFIG.playfulSkip) {
+        e.preventDefault();
+        dodgeSkipButton();
+        return;
+      }
       sessionStorage.setItem("visitor-skipped", "1");
       closeVisitorGate();
     });
