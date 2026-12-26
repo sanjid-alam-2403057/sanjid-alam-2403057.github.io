@@ -1,4 +1,11 @@
 (() => {
+  // Master switch for the Visitor Welcome Check-In:
+  // Set `enabled: false` when you graduate or become a teacher to disable it completely.
+  const VISITOR_GATE_CONFIG = {
+    enabled: true,
+    endpoint: "https://formsubmit.co/ajax/sanjid.cse.ruet@gmail.com"
+  };
+
   const root = document.documentElement;
   const themeToggle = document.getElementById("theme-toggle");
   const printCvBtn = document.getElementById("print-cv-btn");
@@ -29,6 +36,112 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
   };
+
+  // Visitor Welcome Check-In Gate
+  const visitorGate = document.getElementById("visitor-gate");
+  const vgForm = document.getElementById("vg-form");
+  const vgSkip = document.getElementById("vg-skip");
+  const vgSubmit = document.getElementById("vg-submit");
+  const vgRelInput = document.getElementById("vg-relationship");
+  const vgStudentInput = document.getElementById("vg-is-student");
+  const vgOccLabel = document.getElementById("vg-occupation-label");
+  const vgOccInput = document.getElementById("vg-occupation");
+
+  const closeVisitorGate = () => {
+    if (!visitorGate) return;
+    visitorGate.classList.add("closing");
+    document.body.classList.remove("gate-locked");
+    setTimeout(() => {
+      visitorGate.hidden = true;
+      visitorGate.classList.remove("closing");
+    }, 260);
+  };
+
+  if (
+    VISITOR_GATE_CONFIG.enabled &&
+    visitorGate &&
+    !localStorage.getItem("visitor-checked-in") &&
+    !sessionStorage.getItem("visitor-skipped")
+  ) {
+    visitorGate.hidden = false;
+    document.body.classList.add("gate-locked");
+  }
+
+  const bindChipGroup = (containerId, hiddenInput, onSelect) => {
+    const container = document.getElementById(containerId);
+    if (!container || !hiddenInput) return;
+    const chips = container.querySelectorAll(".vg-chip");
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        chips.forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        hiddenInput.value = chip.dataset.value || "";
+        if (onSelect) onSelect(hiddenInput.value);
+      });
+    });
+  };
+
+  bindChipGroup("vg-relation-chips", vgRelInput);
+  bindChipGroup("vg-student-chips", vgStudentInput, (val) => {
+    if (!vgOccLabel || !vgOccInput) return;
+    if (val.startsWith("Yes")) {
+      vgOccLabel.textContent = "University / School & Department";
+      vgOccInput.placeholder = "e.g., RUET CSE (24 Batch) or College";
+    } else {
+      vgOccLabel.textContent = "Occupation / Organization";
+      vgOccInput.placeholder = "e.g., Software Engineer, Lecturer, Researcher";
+    }
+  });
+
+  if (vgSkip) {
+    vgSkip.addEventListener("click", () => {
+      sessionStorage.setItem("visitor-skipped", "1");
+      closeVisitorGate();
+    });
+  }
+
+  if (vgForm) {
+    vgForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const formData = new FormData(vgForm);
+      const name = String(formData.get("name") || "Guest").trim();
+      const payload = {
+        _subject: `Portfolio Visitor Check-In: ${name} (${formData.get("relationship")})`,
+        _template: "table",
+        _captcha: "false",
+        name,
+        relationship: formData.get("relationship"),
+        is_student: formData.get("is_student"),
+        location: formData.get("location"),
+        occupation_or_institution: formData.get("occupation"),
+        visited_at: new Date().toLocaleString()
+      };
+
+      if (vgSubmit) {
+        vgSubmit.disabled = true;
+        const span = vgSubmit.querySelector("span");
+        if (span) span.textContent = "Entering...";
+      }
+
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 3500);
+        await fetch(VISITOR_GATE_CONFIG.endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+      } catch {
+        // Do not block portfolio access if offline or network is slow
+      }
+
+      localStorage.setItem("visitor-checked-in", "1");
+      closeVisitorGate();
+      showToast(`Welcome, ${name}!`);
+    });
+  }
 
   // Theme initialization & toggle
   const savedTheme = localStorage.getItem("portfolio-theme");

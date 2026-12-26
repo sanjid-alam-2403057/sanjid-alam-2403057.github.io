@@ -21,6 +21,71 @@
   <div class="read-progress" id="read-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
+  <!-- Visitor Check-In Welcome Gate (Toggleable in script.js) -->
+  <div class="visitor-gate" id="visitor-gate" hidden role="dialog" aria-modal="true" aria-labelledby="vg-title">
+    <div class="vg-card">
+      <div class="vg-top">
+        <div class="vg-brand">
+          <img src="assets/logo.svg" alt="" class="vg-logo" />
+          <span>Sanjid Alam · Academic Dossier</span>
+        </div>
+        <button type="button" class="vg-skip" id="vg-skip">Skip &rarr;</button>
+      </div>
+
+      <h2 id="vg-title">Welcome! Quick 15-second hello</h2>
+      <p class="vg-subtitle">
+        I love knowing who stops by my portfolio—whether you're a friend, junior, senior, or fellow researcher.
+      </p>
+
+      <form id="vg-form" class="vg-form">
+        <div class="vg-field">
+          <label class="vg-label">Who are you to Sanjid?</label>
+          <div class="vg-chips" id="vg-relation-chips">
+            <button type="button" class="vg-chip" data-value="Friend">Friend</button>
+            <button type="button" class="vg-chip" data-value="Junior">Junior</button>
+            <button type="button" class="vg-chip" data-value="Senior">Senior</button>
+            <button type="button" class="vg-chip" data-value="Classmate / Batchmate">Classmate</button>
+            <button type="button" class="vg-chip" data-value="Faculty / Mentor">Faculty / Mentor</button>
+            <button type="button" class="vg-chip active" data-value="Visitor / Guest">Visitor / Guest</button>
+          </div>
+          <input type="hidden" name="relationship" id="vg-relationship" value="Visitor / Guest" />
+        </div>
+
+        <div class="vg-field">
+          <label class="vg-label">Are you a student?</label>
+          <div class="vg-chips" id="vg-student-chips">
+            <button type="button" class="vg-chip active" data-value="Yes, Student">Yes, Student</button>
+            <button type="button" class="vg-chip" data-value="No, Working / Other">No, Working / Other</button>
+          </div>
+          <input type="hidden" name="is_student" id="vg-is-student" value="Yes, Student" />
+        </div>
+
+        <div class="vg-row">
+          <div class="vg-field">
+            <label for="vg-name" class="vg-label">Your Name</label>
+            <input type="text" id="vg-name" name="name" placeholder="e.g., Tanvir Ahmed" required />
+          </div>
+          <div class="vg-field">
+            <label for="vg-location" class="vg-label">Where do you live?</label>
+            <input type="text" id="vg-location" name="location" placeholder="e.g., Rajshahi / Dhaka" required />
+          </div>
+        </div>
+
+        <div class="vg-field">
+          <label for="vg-occupation" class="vg-label" id="vg-occupation-label">University / School &amp; Department</label>
+          <input type="text" id="vg-occupation" name="occupation" placeholder="e.g., RUET CSE (24 Batch) or Software Engineer" required />
+        </div>
+
+        <div class="vg-actions">
+          <button type="submit" class="btn btn-primary vg-submit" id="vg-submit">
+            <span>Enter Portfolio</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Top Navigation -->
   <header class="site-header" id="top">
     <div class="container header-inner">
