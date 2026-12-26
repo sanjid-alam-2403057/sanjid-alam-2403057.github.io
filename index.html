@@ -197,6 +197,10 @@
               </svg>
               <span>LinkedIn</span>
             </a>
+            <a href="https://orcid.org/0009-0004-1656-6794" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <span class="orcid-dot" aria-hidden="true">iD</span>
+              <span>ORCID</span>
+            </a>
             <a href="mailto:sanjid.cse.ruet@gmail.com" class="btn btn-secondary">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
@@ -325,6 +329,19 @@
             <span class="detail-badge">Active Focus</span>
             <p id="roadmap-detail-text">Currently mastering Algorithm Analysis, Data Structures, and Machine Learning foundations while building practical academic tools at RUET (2nd Year, Even Semester).</p>
           </div>
+
+          <!-- Future-Ready Research, Writing & Reading Log (Dynamic in script.js) -->
+          <div class="archive-wrap">
+            <div class="archive-header">
+              <div>
+                <h3 class="subhead">Publications, Teaching Notes &amp; Reading Log</h3>
+                <p class="archive-sub">
+                  Verified academic identity: <a href="https://orcid.org/0009-0004-1656-6794" target="_blank" rel="noopener noreferrer"><code>ORCID: 0009-0004-1656-6794</code></a> · Automatically grows as new papers, notes, and teaching materials are added.
+                </p>
+              </div>
+            </div>
+            <div class="archive-grid" id="archive-grid"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -393,6 +410,17 @@
             </article>
           </div>
 
+          <h3 class="subhead">RUET CSE Coursework (1-1 to 2-2)</h3>
+          <div class="coursework-box">
+            <div class="cw-tabs" role="tablist" aria-label="RUET CSE Semesters">
+              <button type="button" class="cw-tab active" data-sem="2-2" role="tab" aria-selected="true">2-2 Even (Current)</button>
+              <button type="button" class="cw-tab" data-sem="2-1" role="tab" aria-selected="false">2-1 Odd</button>
+              <button type="button" class="cw-tab" data-sem="1-2" role="tab" aria-selected="false">1-2 Even</button>
+              <button type="button" class="cw-tab" data-sem="1-1" role="tab" aria-selected="false">1-1 Odd</button>
+            </div>
+            <div class="cw-grid" id="cw-grid" aria-live="polite"></div>
+          </div>
+
           <h3 class="subhead">Licenses &amp; Certifications</h3>
           <div class="editorial-split">
             <article class="panel compact">
@@ -457,10 +485,13 @@
               <p>
                 End-to-end community platform connecting alumni via an interactive location map, institution/batch/program filters, search &amp; sort, a "Memory Vault" for stories, dark mode, and verified member badges.
               </p>
-              <a class="tile-link" href="https://github.com/sanjid-alam-2403057/college-alumni-directory" target="_blank" rel="noopener noreferrer">
-                <span>View Repository</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-              </a>
+              <div class="tile-actions">
+                <a class="tile-link" href="https://github.com/sanjid-alam-2403057/college-alumni-directory" target="_blank" rel="noopener noreferrer">
+                  <span>View Repository</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </a>
+                <button type="button" class="tile-case-btn" data-project="alumni">Case Study</button>
+              </div>
             </article>
 
             <article class="project-tile featured" data-category="academic">
@@ -472,10 +503,13 @@
               <p>
                 Academic ranking and evaluation application built in TypeScript to organize, compare, and analyze student exam performance.
               </p>
-              <a class="tile-link" href="https://github.com/sanjid-alam-2403057/exam-rank" target="_blank" rel="noopener noreferrer">
-                <span>View Repository</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-              </a>
+              <div class="tile-actions">
+                <a class="tile-link" href="https://github.com/sanjid-alam-2403057/exam-rank" target="_blank" rel="noopener noreferrer">
+                  <span>View Repository</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </a>
+                <button type="button" class="tile-case-btn" data-project="exam-rank">Case Study</button>
+              </div>
             </article>
 
             <article class="project-tile" data-category="academic">
@@ -487,10 +521,13 @@
               <p>
                 Structured C++ archive of NeetCode.io algorithmic and data-structure solutions focused on complexity analysis.
               </p>
-              <a class="tile-link" href="https://github.com/sanjid-alam-2403057/neetcode-submissions" target="_blank" rel="noopener noreferrer">
-                <span>View Repository</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-              </a>
+              <div class="tile-actions">
+                <a class="tile-link" href="https://github.com/sanjid-alam-2403057/neetcode-submissions" target="_blank" rel="noopener noreferrer">
+                  <span>View Repository</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </a>
+                <button type="button" class="tile-case-btn" data-project="neetcode">Case Study</button>
+              </div>
             </article>
 
             <article class="project-tile" data-category="academic">
@@ -502,10 +539,13 @@
               <p>
                 Open-source student initiative aimed at bridging skill gaps and structured learning pathways.
               </p>
-              <a class="tile-link" href="https://github.com/sanjid-alam-2403057/SKILLBRIDGE" target="_blank" rel="noopener noreferrer">
-                <span>View Repository</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-              </a>
+              <div class="tile-actions">
+                <a class="tile-link" href="https://github.com/sanjid-alam-2403057/SKILLBRIDGE" target="_blank" rel="noopener noreferrer">
+                  <span>View Repository</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </a>
+                <button type="button" class="tile-case-btn" data-project="skillbridge">Case Study</button>
+              </div>
             </article>
 
             <article class="project-tile" data-category="systems">
@@ -517,10 +557,13 @@
               <p>
                 Java application designed to manage transit schedules, routes, and train tracking workflows.
               </p>
-              <a class="tile-link" href="https://github.com/sanjid-alam-2403057/TrainTracker" target="_blank" rel="noopener noreferrer">
-                <span>View Repository</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-              </a>
+              <div class="tile-actions">
+                <a class="tile-link" href="https://github.com/sanjid-alam-2403057/TrainTracker" target="_blank" rel="noopener noreferrer">
+                  <span>View Repository</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </a>
+                <button type="button" class="tile-case-btn" data-project="traintracker">Case Study</button>
+              </div>
             </article>
 
             <article class="project-tile" data-category="systems">
@@ -532,10 +575,13 @@
               <p>
                 Prepaid mobile recharge card management system in C with admin/user interfaces, sales tracking, and security controls.
               </p>
-              <a class="tile-link" href="https://github.com/sanjid-alam-2403057/ScartchSecureSystem" target="_blank" rel="noopener noreferrer">
-                <span>View Repository</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-              </a>
+              <div class="tile-actions">
+                <a class="tile-link" href="https://github.com/sanjid-alam-2403057/ScartchSecureSystem" target="_blank" rel="noopener noreferrer">
+                  <span>View Repository</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </a>
+                <button type="button" class="tile-case-btn" data-project="scartch">Case Study</button>
+              </div>
             </article>
 
             <article class="project-tile" data-category="systems">
@@ -547,10 +593,13 @@
               <p>
                 Menu-driven student records management system in C for structured academic administration.
               </p>
-              <a class="tile-link" href="https://github.com/sanjid-alam-2403057/Students-Info-Management" target="_blank" rel="noopener noreferrer">
-                <span>View Repository</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-              </a>
+              <div class="tile-actions">
+                <a class="tile-link" href="https://github.com/sanjid-alam-2403057/Students-Info-Management" target="_blank" rel="noopener noreferrer">
+                  <span>View Repository</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </a>
+                <button type="button" class="tile-case-btn" data-project="students-info">Case Study</button>
+              </div>
             </article>
 
             <article class="project-tile" data-category="web">
@@ -562,10 +611,13 @@
               <p>
                 Focused web interfaces including <code>study-desk</code>, <code>school-alumni-directory</code>, <code>coaching</code>, and <code>rajshahi-mango-shop</code>.
               </p>
-              <a class="tile-link" href="https://github.com/sanjid-alam-2403057?tab=repositories" target="_blank" rel="noopener noreferrer">
-                <span>All 13 Repositories</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-              </a>
+              <div class="tile-actions">
+                <a class="tile-link" href="https://github.com/sanjid-alam-2403057?tab=repositories" target="_blank" rel="noopener noreferrer">
+                  <span>All 13 Repositories</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                </a>
+                <button type="button" class="tile-case-btn" data-project="study-desk">Case Study</button>
+              </div>
             </article>
           </div>
         </div>
@@ -736,6 +788,10 @@
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
                   <span>LinkedIn</span>
                 </a>
+                <a href="https://orcid.org/0009-0004-1656-6794" target="_blank" rel="noopener noreferrer" class="social-chip">
+                  <span class="orcid-dot" aria-hidden="true">iD</span>
+                  <span>ORCID</span>
+                </a>
                 <a href="https://www.facebook.com/SANJID.ALAM.SHADIN" target="_blank" rel="noopener noreferrer" class="social-chip">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
                   <span>Facebook</span>
@@ -782,6 +838,10 @@
             <span>
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
               linkedin.com/in/sanjid-alam
+            </span>
+            <span>
+              <strong style="font-size:7.5pt;color:#a6ce39;">iD</strong>
+              orcid.org/0009-0004-1656-6794
             </span>
           </div>
         </div>
@@ -1169,6 +1229,32 @@
         <button type="button" class="cmd-item" data-action="print"><span>Print / Save Academic CV (A4 PDF)</span><kbd>Action</kbd></button>
         <button type="button" class="cmd-item" data-action="theme"><span>Toggle Light / Dark Theme</span><kbd>Action</kbd></button>
         <button type="button" class="cmd-item" data-action="copy-email"><span>Copy Email (sanjid.cse.ruet@gmail.com)</span><kbd>Action</kbd></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project Case Study Modal -->
+  <div class="case-backdrop" id="case-backdrop" hidden>
+    <div class="case-dialog" role="dialog" aria-modal="true" aria-labelledby="case-title">
+      <div class="case-top">
+        <span class="case-tag" id="case-tag">Project</span>
+        <button type="button" class="cmd-close" id="case-close" aria-label="Close Case Study">Esc</button>
+      </div>
+      <h3 id="case-title">Project Title</h3>
+      <p class="case-summary" id="case-summary"></p>
+      <div class="case-sections">
+        <div>
+          <h4>Problem &amp; Goal</h4>
+          <p id="case-problem"></p>
+        </div>
+        <div>
+          <h4>Key Features &amp; Architecture</h4>
+          <ul id="case-highlights"></ul>
+        </div>
+      </div>
+      <div class="case-footer">
+        <div class="chip-row" id="case-stack"></div>
+        <a id="case-repo-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open on GitHub &nearr;</a>
       </div>
     </div>
   </div>

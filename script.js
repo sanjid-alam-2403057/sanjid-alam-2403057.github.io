@@ -11,6 +11,47 @@
     endpoint: "https://formsubmit.co/ajax/sanjid.cse.ruet@gmail.com"
   };
 
+  // Future-Ready Publications, Teaching Notes & Reading Log:
+  // Add new items here anytime as you publish papers, write study notes, or teach!
+  const PORTFOLIO_ARCHIVE = [
+    {
+      type: "Research Identity",
+      status: "Verified",
+      upcoming: false,
+      title: "ORCID Researcher Profile (0009-0004-1656-6794)",
+      description: "Persistent researcher identifier linking upcoming publications, preprints, and academic contributions.",
+      linkText: "View ORCID Record",
+      linkUrl: "https://orcid.org/0009-0004-1656-6794"
+    },
+    {
+      type: "Editorial Writing",
+      status: "Published · 2024",
+      upcoming: false,
+      title: "Sampriti — Student's Forum Souvenir Foreword",
+      description: "Authored the editorial message and coordinated student literary contributions as President of Student's Forum 2024 (SBC).",
+      linkText: "",
+      linkUrl: ""
+    },
+    {
+      type: "Publications",
+      status: "In Preparation",
+      upcoming: true,
+      title: "Undergraduate Research & Conference Papers",
+      description: "Building theoretical foundations in Algorithm Analysis (CSE 2201), Numerical Methods (CSE 2203), and ML/DL for upcoming 3rd–4th year research.",
+      linkText: "",
+      linkUrl: ""
+    },
+    {
+      type: "Teaching & Notes",
+      status: "Coming Soon",
+      upcoming: true,
+      title: "CSE Study Guides & Peer Lecture Notes",
+      description: "Curated notes on Structured Programming (C), Data Structures, OOP (Java), and Algorithms for juniors and fellow students.",
+      linkText: "",
+      linkUrl: ""
+    }
+  ];
+
   const root = document.documentElement;
   const themeToggle = document.getElementById("theme-toggle");
   const printCvBtn = document.getElementById("print-cv-btn");
@@ -600,4 +641,253 @@
     });
     requestAnimationFrame(draw);
   }
+
+  // Render Future-Ready Publications, Notes & Reading Archive
+  const archiveGrid = document.getElementById("archive-grid");
+  if (archiveGrid) {
+    archiveGrid.innerHTML = PORTFOLIO_ARCHIVE.map((item) => {
+      const linkHtml = item.linkUrl
+        ? `<a class="archive-link" href="${item.linkUrl}" target="_blank" rel="noopener noreferrer">${item.linkText} &nearr;</a>`
+        : "";
+      return `
+        <article class="archive-card">
+          <div class="archive-meta">
+            <span>${item.type}</span>
+            <span class="archive-status ${item.upcoming ? "upcoming" : ""}">${item.status}</span>
+          </div>
+          <h4>${item.title}</h4>
+          <p>${item.description}</p>
+          ${linkHtml}
+        </article>
+      `;
+    }).join("");
+  }
+
+  // RUET CSE Coursework Explorer (1-1 to 2-2)
+  const RUET_COURSEWORK = {
+    "2-2": [
+      { code: "CSE 2201", title: "Algorithm Analysis and Design", credit: "3.00" },
+      { code: "CSE 2202", title: "Algorithm Analysis and Design Sessional", credit: "1.50" },
+      { code: "CSE 2203", title: "Numerical Methods", credit: "3.00" },
+      { code: "CSE 2204", title: "Numerical Methods Sessional", credit: "0.75" },
+      { code: "CSE 2205", title: "Microprocessors, Microcontrollers & Assembly", credit: "3.00" },
+      { code: "CSE 2206", title: "Microprocessors & Assembly Sessional", credit: "1.50" },
+      { code: "CSE 2200", title: "Technical Writing and Presentation Sessional", credit: "0.75" },
+      { code: "Math 2213", title: "Complex Variable, PDE & Harmonic Analysis", credit: "3.00" },
+      { code: "Hum 2213", title: "Industrial Management and Accountancy", credit: "3.00" }
+    ],
+    "2-1": [
+      { code: "CSE 2100", title: "Software Development Project I", credit: "0.75" },
+      { code: "CSE 2101", title: "Discrete Mathematics", credit: "3.00" },
+      { code: "CSE 2102", title: "Discrete Mathematics Sessional", credit: "1.50" },
+      { code: "CSE 2103", title: "Digital Logic Design", credit: "3.00" },
+      { code: "CSE 2104", title: "Digital Logic Design Sessional", credit: "1.50" },
+      { code: "EEE 2151", title: "Electrical Drives and Instrumentations", credit: "3.00" },
+      { code: "EEE 2152", title: "Electrical Drives & Instrumentations Sessional", credit: "0.75" },
+      { code: "Math 2113", title: "Vector Analysis and Linear Algebra", credit: "3.00" },
+      { code: "Hum 2113", title: "Economics, Government and Sociology", credit: "3.00" }
+    ],
+    "1-2": [
+      { code: "CSE 1200", title: "Competitive Programming Sessional", credit: "0.75" },
+      { code: "CSE 1201", title: "Data Structure", credit: "3.00" },
+      { code: "CSE 1202", title: "Data Structure Sessional", credit: "1.50" },
+      { code: "CSE 1203", title: "Object Oriented Programming", credit: "3.00" },
+      { code: "CSE 1204", title: "Object Oriented Programming Sessional", credit: "1.50" },
+      { code: "EEE 1251", title: "Electronic Devices and Circuits", credit: "3.00" },
+      { code: "EEE 1252", title: "Electronic Devices and Circuits Sessional", credit: "1.50" },
+      { code: "Math 1213", title: "Coordinate Geometry & Ordinary Diff. Equation", credit: "3.00" },
+      { code: "Phy 1213", title: "Physics", credit: "3.00" },
+      { code: "Phy 1214", title: "Physics Sessional", credit: "0.75" }
+    ],
+    "1-1": [
+      { code: "CSE 1100", title: "Computer Fundamentals and Ethics Sessional", credit: "0.75" },
+      { code: "CSE 1101", title: "Structured Programming", credit: "3.00" },
+      { code: "CSE 1102", title: "Structured Programming Sessional", credit: "1.50" },
+      { code: "EEE 1151", title: "Basic Electrical Engineering", credit: "3.00" },
+      { code: "EEE 1152", title: "Basic Electrical Engineering Sessional", credit: "0.75" },
+      { code: "Math 1113", title: "Differential and Integral Calculus", credit: "3.00" },
+      { code: "Hum 1113", title: "Functional English", credit: "3.00" },
+      { code: "Hum 1114", title: "Functional English Sessional", credit: "0.75" },
+      { code: "Chem 1113", title: "Inorganic and Physical Chemistry", credit: "3.00" },
+      { code: "Chem 1114", title: "Inorganic and Physical Chemistry Sessional", credit: "0.75" }
+    ]
+  };
+
+  const cwGrid = document.getElementById("cw-grid");
+  const cwTabs = document.querySelectorAll(".cw-tab");
+
+  const renderCoursework = (sem) => {
+    if (!cwGrid || !RUET_COURSEWORK[sem]) return;
+    cwGrid.innerHTML = RUET_COURSEWORK[sem]
+      .map(
+        (c) => `
+        <div class="cw-item">
+          <span class="cw-code">${c.code}</span>
+          <span class="cw-title">${c.title}</span>
+          <span class="cw-credit">${c.credit} cr</span>
+        </div>`
+      )
+      .join("");
+  };
+
+  if (cwGrid) {
+    renderCoursework("2-2");
+    cwTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        cwTabs.forEach((t) => {
+          t.classList.remove("active");
+          t.setAttribute("aria-selected", "false");
+        });
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        renderCoursework(tab.dataset.sem);
+      });
+    });
+  }
+
+  // Interactive Project Case-Study Modal
+  const PROJECT_CASE_STUDIES = {
+    alumni: {
+      tag: "Web · Community Platform",
+      title: "Sonar Bangla College Alumni Directory",
+      summary: "An end-to-end alumni networking platform built to reconnect past students, seniors, and juniors across institutions and batches.",
+      problem: "College alumni often lose touch after graduation because there is no centralized, searchable directory with batch and location context.",
+      highlights: [
+        "Interactive geographic map showing where alumni are currently located.",
+        "Multi-criteria filtering by institution, batch, and academic program with instant search & sort.",
+        "Dedicated 'Memory Vault' for throwback stories, dark mode support, and verified member badges."
+      ],
+      stack: ["HTML5", "CSS3", "JavaScript", "Interactive Map"],
+      repo: "https://github.com/sanjid-alam-2403057/college-alumni-directory"
+    },
+    "exam-rank": {
+      tag: "TypeScript · Academic Tool",
+      title: "exam-rank",
+      summary: "Type-safe academic ranking and performance evaluation tool designed for students and educators.",
+      problem: "Manual spreadsheet ranking for academic assessments is error-prone and slow to compare across cohorts.",
+      highlights: [
+        "Clean TypeScript data models for student scores and rank computation.",
+        "Structured sorting and comparative performance views for academic evaluation."
+      ],
+      stack: ["TypeScript", "Academic Analytics"],
+      repo: "https://github.com/sanjid-alam-2403057/exam-rank"
+    },
+    neetcode: {
+      tag: "C++ · Algorithms & DSA",
+      title: "neetcode-submissions",
+      summary: "A growing, well-organized C++ archive of NeetCode.io algorithmic and data-structure problem solutions.",
+      problem: "Building deep intuition in algorithms requires systematic practice and revisiting optimal time/space trade-offs.",
+      highlights: [
+        "Solutions spanning arrays, hashing, trees, graphs, and dynamic programming in C++.",
+        "Reinforces core concepts from CSE 1201 (Data Structure) and CSE 2201 (Algorithm Analysis)."
+      ],
+      stack: ["C++", "Data Structures", "Algorithms"],
+      repo: "https://github.com/sanjid-alam-2403057/neetcode-submissions"
+    },
+    skillbridge: {
+      tag: "Open Source · MIT License",
+      title: "SKILLBRIDGE",
+      summary: "An open-source student initiative aimed at bridging skill gaps and structuring peer learning pathways.",
+      problem: "Students often struggle to connect classroom theory with practical project and skill milestones.",
+      highlights: [
+        "Open-source MIT-licensed structure ready for collaborative student contributions.",
+        "Focused on accessible, structured skill progression."
+      ],
+      stack: ["Open Source", "MIT License", "EdTech"],
+      repo: "https://github.com/sanjid-alam-2403057/SKILLBRIDGE"
+    },
+    traintracker: {
+      tag: "Java · Object-Oriented Systems",
+      title: "TrainTracker",
+      summary: "Object-oriented Java application built to manage train schedules, routes, and transit tracking workflows.",
+      problem: "Applying OOP principles (CSE 1203) to model real-world entities like routes, schedules, and live train states.",
+      highlights: [
+        "Modular Java class design separating route scheduling from status tracking.",
+        "Clean, extensible architecture for transit management."
+      ],
+      stack: ["Java", "OOP", "Systems Design"],
+      repo: "https://github.com/sanjid-alam-2403057/TrainTracker"
+    },
+    scartch: {
+      tag: "C · Systems & Security",
+      title: "ScartchSecureSystem",
+      summary: "Prepaid mobile recharge card management system in C with dual admin/user interfaces, sales tracking, and security controls.",
+      problem: "Demonstrating secure state management, role separation, and file-backed persistence using pure C.",
+      highlights: [
+        "Separate Admin and User workflows for card generation, recharge validation, and sales logs.",
+        "Built-in security checks against invalid or reused card pins."
+      ],
+      stack: ["C", "File I/O", "Role-Based CLI"],
+      repo: "https://github.com/sanjid-alam-2403057/ScartchSecureSystem"
+    },
+    "students-info": {
+      tag: "C · Academic Administration",
+      title: "Students-Info-Management",
+      summary: "Menu-driven student records management system written in C under the MIT License.",
+      problem: "Providing a lightweight, reliable CLI utility for storing, querying, and updating student academic records.",
+      highlights: [
+        "Structured C records with CRUD operations via an intuitive menu-driven interface.",
+        "Persistent storage and clean input validation."
+      ],
+      stack: ["C", "MIT License", "Structured Programming"],
+      repo: "https://github.com/sanjid-alam-2403057/Students-Info-Management"
+    },
+    "study-desk": {
+      tag: "HTML / CSS · Web Archive",
+      title: "study-desk & Community Web Projects",
+      summary: "A collection of focused web interfaces including study-desk, school-alumni-directory, coaching, and rajshahi-mango-shop.",
+      problem: "Practicing responsive layout, clean UI hierarchy, and domain-specific web design across academic and local use cases.",
+      highlights: [
+        "Includes study-desk for focused student study workflows.",
+        "Includes community directories and local commerce prototypes."
+      ],
+      stack: ["HTML5", "CSS3", "Responsive UI"],
+      repo: "https://github.com/sanjid-alam-2403057?tab=repositories"
+    }
+  };
+
+  const caseBackdrop = document.getElementById("case-backdrop");
+  const caseClose = document.getElementById("case-close");
+  const caseTag = document.getElementById("case-tag");
+  const caseTitle = document.getElementById("case-title");
+  const caseSummary = document.getElementById("case-summary");
+  const caseProblem = document.getElementById("case-problem");
+  const caseHighlights = document.getElementById("case-highlights");
+  const caseStack = document.getElementById("case-stack");
+  const caseRepoLink = document.getElementById("case-repo-link");
+
+  const closeCaseModal = () => {
+    if (caseBackdrop) caseBackdrop.hidden = true;
+  };
+
+  document.querySelectorAll(".tile-case-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const data = PROJECT_CASE_STUDIES[btn.dataset.project];
+      if (!data || !caseBackdrop) return;
+      if (caseTag) caseTag.textContent = data.tag;
+      if (caseTitle) caseTitle.textContent = data.title;
+      if (caseSummary) caseSummary.textContent = data.summary;
+      if (caseProblem) caseProblem.textContent = data.problem;
+      if (caseHighlights) {
+        caseHighlights.innerHTML = data.highlights.map((h) => `<li>${h}</li>`).join("");
+      }
+      if (caseStack) {
+        caseStack.innerHTML = data.stack.map((s) => `<span>${s}</span>`).join("");
+      }
+      if (caseRepoLink) caseRepoLink.href = data.repo;
+      caseBackdrop.hidden = false;
+    });
+  });
+
+  if (caseClose) caseClose.addEventListener("click", closeCaseModal);
+  if (caseBackdrop) {
+    caseBackdrop.addEventListener("click", (e) => {
+      if (e.target === caseBackdrop) closeCaseModal();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && caseBackdrop && !caseBackdrop.hidden) {
+      closeCaseModal();
+    }
+  });
 })();
