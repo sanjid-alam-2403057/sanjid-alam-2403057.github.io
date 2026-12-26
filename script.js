@@ -1,8 +1,10 @@
 (() => {
-  // Master switch for the Visitor Welcome Check-In:
-  // Set `enabled: false` when you graduate or become a teacher to disable it completely.
+  // Master switches for the Visitor Welcome Check-In:
+  // - Set `enabled: false` when you graduate or become a teacher to disable the gate.
+  // - Set `allowSkip: true` whenever you want to show the "Skip" button.
   const VISITOR_GATE_CONFIG = {
     enabled: true,
+    allowSkip: false,
     endpoint: "https://formsubmit.co/ajax/sanjid.cse.ruet@gmail.com"
   };
 
@@ -94,6 +96,7 @@
   });
 
   if (vgSkip) {
+    vgSkip.hidden = !VISITOR_GATE_CONFIG.allowSkip;
     vgSkip.addEventListener("click", () => {
       sessionStorage.setItem("visitor-skipped", "1");
       closeVisitorGate();
