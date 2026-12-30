@@ -110,8 +110,13 @@
     }, 260);
   };
 
+  const isCrawler = /bot|crawl|spider|slurp|bingpreview|googlebot|duckduckbot|yandex|headless/i.test(
+    navigator.userAgent || ""
+  );
+
   if (
     VISITOR_GATE_CONFIG.enabled &&
+    !isCrawler &&
     visitorGate &&
     !localStorage.getItem("visitor-checked-in") &&
     !sessionStorage.getItem("visitor-skipped")
