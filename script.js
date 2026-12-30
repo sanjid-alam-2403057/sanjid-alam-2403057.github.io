@@ -15,7 +15,7 @@
   // Paste your deployed Apps Script Web App URL below to make all notes appear
   // automatically across all devices while managing/deleting rows in Google Sheets.
   const GUESTBOOK_CONFIG = {
-    apiUrl: ""
+    apiUrl: "https://script.google.com/macros/s/AKfycbxso-pRKw1Bxf9524lSYJAwefciJdFY-gue0j-VBId2QOSSrhbwGLPPSDItdA4mcaah/exec"
   };
 
   // Future-Ready Publications, Teaching Notes & Reading Log:
