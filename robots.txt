@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sanjid-alam-2403057.github.io/sitemap.xml

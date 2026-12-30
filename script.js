@@ -1322,4 +1322,89 @@
       } catch {}
     });
   }
+
+  // Live GitHub Repo & Language Breakdown (with sessionStorage cache + fallback)
+  const ghRepoEl = document.getElementById("gh-repo-count");
+  const ghFollowersEl = document.getElementById("gh-followers-count");
+  const ghBar = document.getElementById("gh-lang-bar");
+  const ghLegend = document.getElementById("gh-lang-legend");
+
+  const LANG_COLORS = {
+    CSS: "#563d7c",
+    HTML: "#e34c26",
+    C: "#555555",
+    "C++": "#f34b7d",
+    Java: "#b07219",
+    TypeScript: "#3178c6",
+    JavaScript: "#f1e05a",
+    Python: "#3572A5"
+  };
+
+  const renderGhStats = (stats) => {
+    if (ghRepoEl && stats.repos != null) ghRepoEl.textContent = stats.repos;
+    if (ghFollowersEl && stats.followers != null) ghFollowersEl.textContent = stats.followers;
+    if (!ghBar || !ghLegend || !stats.langs?.length) return;
+
+    const total = stats.langs.reduce((sum, [, count]) => sum + count, 0) || 1;
+    ghBar.innerHTML = stats.langs
+      .map(([lang, count]) => {
+        const pct = ((count / total) * 100).toFixed(1);
+        const color = LANG_COLORS[lang] || "#64748b";
+        return `<span class="gh-lang-seg" style="width:${pct}%;background:${color}" title="${lang}: ${pct}%"></span>`;
+      })
+      .join("");
+
+    ghLegend.innerHTML = stats.langs
+      .map(([lang, count]) => {
+        const pct = ((count / total) * 100).toFixed(0);
+        const color = LANG_COLORS[lang] || "#64748b";
+        return `<span class="gh-legend-item"><i class="gh-legend-dot" style="background:${color}"></i>${lang} (${pct}%)</span>`;
+      })
+      .join("");
+  };
+
+  // Safe initial fallback from known GitHub profile
+  const FALLBACK_GH = {
+    repos: 13,
+    followers: "—",
+    langs: [
+      ["CSS", 4],
+      ["HTML", 2],
+      ["C", 2],
+      ["C++", 2],
+      ["TypeScript", 1],
+      ["Java", 1]
+    ]
+  };
+
+  if (ghBar) {
+    renderGhStats(FALLBACK_GH);
+    const cached = sessionStorage.getItem("gh-stats-cache");
+    if (cached) {
+      try {
+        renderGhStats(JSON.parse(cached));
+      } catch {}
+    } else {
+      Promise.all([
+        fetch("https://api.github.com/users/sanjid-alam-2403057").then((r) => (r.ok ? r.json() : null)),
+        fetch("https://api.github.com/users/sanjid-alam-2403057/repos?per_page=100").then((r) => (r.ok ? r.json() : null))
+      ])
+        .then(([user, repos]) => {
+          if (!user || !Array.isArray(repos)) return;
+          const counts = {};
+          repos.forEach((r) => {
+            if (r.language) counts[r.language] = (counts[r.language] || 0) + 1;
+          });
+          const langs = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
+          const stats = {
+            repos: user.public_repos ?? FALLBACK_GH.repos,
+            followers: user.followers ?? "—",
+            langs: langs.length ? langs : FALLBACK_GH.langs
+          };
+          sessionStorage.setItem("gh-stats-cache", JSON.stringify(stats));
+          renderGhStats(stats);
+        })
+        .catch(() => {});
+    }
+  }
 })();

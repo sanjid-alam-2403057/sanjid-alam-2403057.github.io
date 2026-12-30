@@ -2115,6 +2115,80 @@ code {
   color: var(--text-muted);
 }
 
+/* Live GitHub Stats & Language Breakdown */
+.gh-stats-card {
+  margin-top: 1.75rem;
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.35rem 1.45rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.gh-stats-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.9rem;
+}
+
+.gh-stats-head h3 {
+  font-size: 1.22rem;
+  margin: 0;
+}
+
+.gh-counts {
+  display: flex;
+  gap: 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.gh-counts strong {
+  color: var(--primary);
+  font-size: 0.96rem;
+}
+
+.gh-lang-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  margin-bottom: 0.75rem;
+}
+
+.gh-lang-seg {
+  height: 100%;
+  transition: width 0.4s ease;
+}
+
+.gh-lang-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.gh-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.gh-legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
 /* #3 Problem-Solving Hub */
 .cp-hub {
   margin-top: 1.75rem;
