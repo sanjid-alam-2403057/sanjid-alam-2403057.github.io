@@ -2377,6 +2377,17 @@ code {
   color: var(--text-muted);
 }
 
+.gb-pending-badge {
+  display: inline-block;
+  margin-top: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+}
+
 @media (max-width: 760px) {
   .archive-grid,
   .cw-grid,

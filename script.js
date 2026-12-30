@@ -1187,7 +1187,7 @@
     }
   }
 
-  // #10 Visitor Guestbook / Wall of Hellos
+  // #10 Visitor Guestbook / Wall of Hellos (Moderated via notes.json)
   const gbForm = document.getElementById("guestbook-form");
   const gbWall = document.getElementById("guestbook-wall");
   const DEFAULT_NOTES = [
@@ -1197,37 +1197,67 @@
       msg: "Welcome to my academic dossier! Feel free to leave a hello or feedback below."
     }
   ];
+  let approvedNotes = DEFAULT_NOTES;
 
-  const loadNotes = () => {
+  const escHtml = (str) =>
+    String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+  const getLocalPendingNotes = () => {
     try {
-      const raw = localStorage.getItem("portfolio-guestbook");
+      const raw = localStorage.getItem("portfolio-guestbook-pending");
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length) return parsed;
+        if (Array.isArray(parsed)) return parsed;
       }
     } catch {}
-    return DEFAULT_NOTES;
+    return [];
   };
 
   const renderGuestbook = () => {
     if (!gbWall) return;
-    const notes = loadNotes();
-    gbWall.innerHTML = notes
-      .slice(0, 6)
+    // Show local pending notes not yet in approvedNotes, followed by approved notes from notes.json
+    const pending = getLocalPendingNotes()
+      .filter(
+        (p) =>
+          !approvedNotes.some(
+            (a) => a.name === p.name && a.msg === p.msg
+          )
+      )
+      .map((p) => ({ ...p, pending: true }));
+
+    const allNotes = [...pending, ...approvedNotes];
+    gbWall.innerHTML = allNotes
+      .slice(0, 8)
       .map(
         (n) => `
         <div class="gb-note">
           <div class="gb-note-top">
-            <strong>${n.name}</strong>
-            <span>${n.role}</span>
+            <strong>${escHtml(n.name)}</strong>
+            <span>${escHtml(n.role)}</span>
           </div>
-          <p>${n.msg}</p>
+          <p>${escHtml(n.msg)}</p>
+          ${n.pending ? '<span class="gb-pending-badge">Sent for review (visible to you)</span>' : ""}
         </div>`
       )
       .join("");
   };
 
-  if (gbWall) renderGuestbook();
+  if (gbWall) {
+    renderGuestbook();
+    fetch(`notes.json?t=${Date.now()}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (Array.isArray(data) && data.length) {
+          approvedNotes = data;
+          renderGuestbook();
+        }
+      })
+      .catch(() => {});
+  }
 
   if (gbForm) {
     gbForm.addEventListener("submit", async (e) => {
@@ -1240,25 +1270,27 @@
       const msg = (msgEl?.value || "").trim();
       if (!name || !role || !msg) return;
 
-      const notes = loadNotes();
-      notes.unshift({ name, role, msg });
+      const pending = getLocalPendingNotes();
+      pending.unshift({ name, role, msg });
       try {
-        localStorage.setItem("portfolio-guestbook", JSON.stringify(notes.slice(0, 12)));
+        localStorage.setItem("portfolio-guestbook-pending", JSON.stringify(pending.slice(0, 6)));
       } catch {}
       renderGuestbook();
       gbForm.reset();
-      showToast("Note posted! Thank you.");
+      showToast("Note sent to Sanjid! Approved notes appear publicly.");
 
+      const jsonSnippet = JSON.stringify({ name, role, msg }, null, 2);
       try {
         await fetch(VISITOR_GATE_CONFIG.endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({
-            _subject: `Portfolio Guestbook Note from ${name}`,
+            _subject: `Guestbook Note from ${name} (${role})`,
             _captcha: "false",
             name,
             role,
-            message: msg
+            message: msg,
+            add_to_notes_json: jsonSnippet
           })
         });
       } catch {}
