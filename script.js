@@ -11,6 +11,13 @@
     endpoint: "https://formsubmit.co/ajax/sanjid.cse.ruet@gmail.com"
   };
 
+  // Automated Guestbook Web App URL (Google Apps Script):
+  // Paste your deployed Apps Script Web App URL below to make all notes appear
+  // automatically across all devices while managing/deleting rows in Google Sheets.
+  const GUESTBOOK_CONFIG = {
+    apiUrl: ""
+  };
+
   // Future-Ready Publications, Teaching Notes & Reading Log:
   // Add new items here anytime as you publish papers, write study notes, or teach!
   const PORTFOLIO_ARCHIVE = [
@@ -1248,7 +1255,10 @@
 
   if (gbWall) {
     renderGuestbook();
-    fetch(`notes.json?t=${Date.now()}`)
+    const feedUrl = GUESTBOOK_CONFIG.apiUrl
+      ? `${GUESTBOOK_CONFIG.apiUrl}?t=${Date.now()}`
+      : `notes.json?t=${Date.now()}`;
+    fetch(feedUrl)
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (Array.isArray(data) && data.length) {
@@ -1269,6 +1279,22 @@
       const role = (roleEl?.value || "").trim();
       const msg = (msgEl?.value || "").trim();
       if (!name || !role || !msg) return;
+
+      if (GUESTBOOK_CONFIG.apiUrl) {
+        approvedNotes.unshift({ name, role, msg });
+        renderGuestbook();
+        gbForm.reset();
+        showToast("Note posted live!");
+        try {
+          await fetch(GUESTBOOK_CONFIG.apiUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain" },
+            body: JSON.stringify({ name, role, msg })
+          });
+        } catch {}
+        return;
+      }
 
       const pending = getLocalPendingNotes();
       pending.unshift({ name, role, msg });
