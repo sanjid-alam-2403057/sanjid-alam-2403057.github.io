@@ -330,6 +330,83 @@
             <p id="roadmap-detail-text">Currently mastering Algorithm Analysis, Data Structures, and Machine Learning foundations while building practical academic tools at RUET (2nd Year, Even Semester).</p>
           </div>
 
+          <!-- #9 Expandable Research Interest Deep-Dive Cards -->
+          <div class="deep-dive-wrap">
+            <h3 class="subhead">Research Interests Deep-Dive</h3>
+            <div class="accordion-list" id="research-accordion">
+              <div class="accordion-item">
+                <button type="button" class="accordion-trigger" aria-expanded="false">
+                  <div>
+                    <span class="acc-tag">Domain 01</span>
+                    <strong>Algorithms, Complexity &amp; Problem Solving</strong>
+                  </div>
+                  <span class="acc-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="accordion-body" hidden>
+                  <p><strong>Why this field:</strong> Elegant algorithms are the backbone of scalable computing and clear CS pedagogy.</p>
+                  <p><strong>Questions I'm exploring:</strong> How asymptotic trade-offs behave on real-world graphs, dynamic programming state compression, and numerical stability (CSE 2201 &amp; CSE 2203).</p>
+                  <p><strong>Related work:</strong> <code>neetcode-submissions</code> (C++), Codeforces practice, and <code>exam-rank</code>.</p>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <button type="button" class="accordion-trigger" aria-expanded="false">
+                  <div>
+                    <span class="acc-tag">Domain 02</span>
+                    <strong>Machine Learning &amp; Deep Learning</strong>
+                  </div>
+                  <span class="acc-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="accordion-body" hidden>
+                  <p><strong>Why this field:</strong> Bridging mathematical foundations (Linear Algebra, PDEs, Numerical Methods) with intelligent real-world systems.</p>
+                  <p><strong>Questions I'm exploring:</strong> How representation learning and interpretable models can assist education, healthcare, and resource-constrained environments.</p>
+                  <p><strong>Related work:</strong> IEEE RUET CS <em>Beyond Algorithms: ML &amp; DL</em> workshop and Math 2113/2213 foundations.</p>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <button type="button" class="accordion-trigger" aria-expanded="false">
+                  <div>
+                    <span class="acc-tag">Domain 03</span>
+                    <strong>Educational Software &amp; Academic Systems</strong>
+                  </div>
+                  <span class="acc-icon" aria-hidden="true">+</span>
+                </button>
+                <div class="accordion-body" hidden>
+                  <p><strong>Why this field:</strong> As an aspiring university educator, I want software to make learning and academic coordination effortless.</p>
+                  <p><strong>Questions I'm exploring:</strong> How interactive visualizations and lightweight web tools improve student intuition and peer mentorship.</p>
+                  <p><strong>Related work:</strong> <code>SKILLBRIDGE</code>, <code>study-desk</code>, <code>exam-rank</code>, and <code>Students-Info-Management</code>.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- #1 Interactive Teaching Corner: Mini Algorithm Visualizer -->
+          <div class="viz-card">
+            <div class="viz-header">
+              <div>
+                <span class="panel-tag">Interactive Teaching Corner</span>
+                <h3>Algorithm Intuition Lab</h3>
+                <p class="viz-sub">Step through classic CS algorithms visually—built to reflect how I love explaining concepts to peers and students.</p>
+              </div>
+              <div class="viz-mode-tabs" role="tablist" aria-label="Algorithm mode">
+                <button type="button" class="viz-tab active" data-algo="bsearch" role="tab" aria-selected="true">Binary Search</button>
+                <button type="button" class="viz-tab" data-algo="sort" role="tab" aria-selected="false">Bubble Sort</button>
+              </div>
+            </div>
+
+            <div class="viz-stage" id="viz-stage" aria-live="polite"></div>
+
+            <div class="viz-controls">
+              <div class="viz-buttons">
+                <button type="button" class="btn btn-primary btn-sm" id="viz-step-btn">Step &rarr;</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="viz-play-btn">Auto Play</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="viz-reset-btn">New Array</button>
+              </div>
+              <p class="viz-status" id="viz-status">Press Step or Auto Play to trace Binary Search.</p>
+            </div>
+          </div>
+
           <!-- Future-Ready Research, Writing & Reading Log (Dynamic in script.js) -->
           <div class="archive-wrap">
             <div class="archive-header">
@@ -356,6 +433,15 @@
         </div>
 
         <div class="chapter-body">
+          <!-- #5 Interactive Academic Timeline -->
+          <div class="milestone-bar" id="milestone-bar" aria-label="Academic Milestones">
+            <button type="button" class="ms-btn" data-ms="ssc">2020–22 · SSC</button>
+            <button type="button" class="ms-btn" data-ms="hsc">2023–24 · HSC (SBC)</button>
+            <button type="button" class="ms-btn active" data-ms="ruet">2024–Present · RUET</button>
+            <button type="button" class="ms-btn" data-ms="future">Future · Educator</button>
+          </div>
+          <div class="milestone-panel" id="milestone-panel" aria-live="polite"></div>
+
           <div class="ledger-list">
             <article class="ledger-item">
               <div class="ledger-date">2024 – Present</div>
@@ -620,6 +706,29 @@
               </div>
             </article>
           </div>
+
+          <!-- #3 Problem-Solving & Coding Profiles (Topic-Focused, No Rating Flex) -->
+          <div class="cp-hub">
+            <div class="cp-head">
+              <div>
+                <span class="panel-tag">Algorithmic Practice</span>
+                <h3>Problem-Solving &amp; Coding Profiles</h3>
+                <p>Focused on building steady algorithmic intuition across core data structures rather than chasing contest ratings.</p>
+              </div>
+              <div class="cp-links">
+                <a href="https://codeforces.com/profile/Sanjid_Alam" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Codeforces (Sanjid_Alam) &nearr;</a>
+                <a href="https://github.com/sanjid-alam-2403057/neetcode-submissions" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">NeetCode C++ Repo &nearr;</a>
+              </div>
+            </div>
+            <div class="cp-topics">
+              <span>Arrays &amp; Hashing</span>
+              <span>Two Pointers &amp; Binary Search</span>
+              <span>Recursion &amp; Backtracking</span>
+              <span>Trees &amp; Graphs</span>
+              <span>Dynamic Programming</span>
+              <span>Greedy &amp; Number Theory</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -682,6 +791,47 @@
                 <p>Sonar Bangla College (ID: 2024-4041) · Authored the editorial foreword for the student forum souvenir magazine.</p>
               </div>
             </article>
+          </div>
+
+          <!-- #2 Evidence & Certificate Lightbox Gallery -->
+          <div class="gallery-wrap">
+            <h3 class="subhead">Certificates, Publications &amp; Fair Highlights</h3>
+            <div class="gallery-grid" id="gallery-grid">
+              <button type="button" class="gallery-card" data-img="assets/gallery/science-olympiad-stage.jpg" data-title="45th National Science &amp; Tech Week / 8th Olympiad (3rd Place, Comilla District)" data-caption="Receiving the Comilla District 3rd Place award on stage with the Sonar Bangla College team (May 2024).">
+                <img src="assets/gallery/science-olympiad-stage.jpg" alt="Receiving 3rd Place trophy at Comilla District Science Fair" loading="lazy" />
+                <span>National Science Fair · 3rd Place</span>
+              </button>
+              <button type="button" class="gallery-card" data-img="assets/gallery/best-student-2024.jpg" data-title="The Best Student of the Year 2024 &amp; 100% Attendance Honor" data-caption="Featured in the Sonar Bangla College souvenir for Best Student of the Year (Science Dept.) and 100% attendance (July 2024).">
+                <img src="assets/gallery/best-student-2024.jpg" alt="Best Student of the Year 2024 feature" loading="lazy" />
+                <span>Best Student of the Year 2024</span>
+              </button>
+              <button type="button" class="gallery-card" data-img="assets/gallery/science-fair-2024.jpg" data-title="Science, Technology &amp; Environment Fair 2024 — 1st Place" data-caption="College Science Club fair report recognizing our team's 'Sustainable Powerhouse' project in 1st Place among 12 stalls (Feb 2024).">
+                <img src="assets/gallery/science-fair-2024.jpg" alt="Science Technology and Environment Fair 2024 report" loading="lazy" />
+                <span>Sustainable Powerhouse · 1st Place</span>
+              </button>
+              <button type="button" class="gallery-card" data-img="assets/gallery/sampriti-editorial.jpg" data-title="Sampriti — Student's Forum 2024 Editorial Foreword" data-caption="Editorial foreword authored as President of Student's Forum 2024 at Sonar Bangla College (ID: 2024-4041).">
+                <img src="assets/gallery/sampriti-editorial.jpg" alt="Sampriti 2024 editorial page" loading="lazy" />
+                <span>Sampriti 2024 Editorial</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- #7 Endorsements & Mentorship Reflections (Editable in script.js) -->
+          <div class="endorse-wrap">
+            <div class="endorse-head">
+              <h3 class="subhead">Academic Endorsements &amp; Reflections</h3>
+              <div class="endorse-nav">
+                <button type="button" class="action-pill icon-only" id="endorse-prev" aria-label="Previous endorsement">&larr;</button>
+                <button type="button" class="action-pill icon-only" id="endorse-next" aria-label="Next endorsement">&rarr;</button>
+              </div>
+            </div>
+            <blockquote class="endorse-card" id="endorse-card" aria-live="polite">
+              <p class="endorse-quote" id="endorse-quote"></p>
+              <footer class="endorse-meta">
+                <strong id="endorse-author"></strong>
+                <span id="endorse-role"></span>
+              </footer>
+            </blockquote>
           </div>
         </div>
       </div>
@@ -798,6 +948,24 @@
                 </a>
               </div>
             </div>
+          </div>
+
+          <!-- #10 Visitor Guestbook / Wall of Hellos -->
+          <div class="guestbook-card">
+            <div class="guestbook-head">
+              <div>
+                <span class="panel-tag">Visitor Guestbook</span>
+                <h3>Leave a Quick Note for Sanjid</h3>
+                <p>Friends, juniors, seniors, and fellow researchers—drop a short hello or feedback before you go.</p>
+              </div>
+            </div>
+            <form class="guestbook-form" id="guestbook-form">
+              <input type="text" id="gb-name" placeholder="Your Name" required />
+              <input type="text" id="gb-role" placeholder="e.g., RUET Junior / Friend / Researcher" required />
+              <input type="text" id="gb-msg" placeholder="Write a short message..." required class="gb-msg-input" />
+              <button type="submit" class="btn btn-primary btn-sm">Post Note</button>
+            </form>
+            <div class="guestbook-wall" id="guestbook-wall" aria-live="polite"></div>
           </div>
         </div>
       </div>
@@ -1256,6 +1424,19 @@
         <div class="chip-row" id="case-stack"></div>
         <a id="case-repo-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open on GitHub &nearr;</a>
       </div>
+    </div>
+  </div>
+
+  <!-- Certificate & Photo Lightbox Modal -->
+  <div class="case-backdrop" id="lightbox-backdrop" hidden>
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+      <div class="case-top">
+        <span class="case-tag">Verified Evidence</span>
+        <button type="button" class="cmd-close" id="lb-close" aria-label="Close Lightbox">Esc</button>
+      </div>
+      <img id="lb-img" src="" alt="" class="lb-img" />
+      <h3 id="lb-title" class="lb-title"></h3>
+      <p id="lb-caption" class="lb-caption"></p>
     </div>
   </div>
 

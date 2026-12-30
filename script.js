@@ -890,4 +890,368 @@
       closeCaseModal();
     }
   });
+
+  // #9 Research Deep-Dive Accordion
+  document.querySelectorAll("#research-accordion .accordion-trigger").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const item = trigger.closest(".accordion-item");
+      const body = item ? item.querySelector(".accordion-body") : null;
+      if (!item || !body) return;
+      const isOpen = item.classList.toggle("open");
+      trigger.setAttribute("aria-expanded", String(isOpen));
+      body.hidden = !isOpen;
+    });
+  });
+
+  // #1 Interactive Teaching Corner: Mini Algorithm Visualizer
+  const vizStage = document.getElementById("viz-stage");
+  const vizStatus = document.getElementById("viz-status");
+  const vizStepBtn = document.getElementById("viz-step-btn");
+  const vizPlayBtn = document.getElementById("viz-play-btn");
+  const vizResetBtn = document.getElementById("viz-reset-btn");
+  const vizTabs = document.querySelectorAll(".viz-tab");
+
+  if (vizStage && vizStatus) {
+    let algoMode = "bsearch";
+    let arr = [];
+    let target = 0;
+    let lo = 0;
+    let hi = 0;
+    let mid = -1;
+    let foundIdx = -1;
+    let sortI = 0;
+    let sortJ = 0;
+    let done = false;
+    let playTimer = null;
+
+    const stopAutoPlay = () => {
+      if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+        if (vizPlayBtn) vizPlayBtn.textContent = "Auto Play";
+      }
+    };
+
+    const renderViz = () => {
+      const maxVal = Math.max(...arr, 1);
+      vizStage.innerHTML = arr
+        .map((val, idx) => {
+          let cls = "viz-cell";
+          if (algoMode === "bsearch") {
+            if (idx === foundIdx) cls += " found";
+            else if (idx === mid) cls += " active";
+            else if (idx < lo || idx > hi) cls += " dim";
+          } else {
+            if (done || idx >= arr.length - sortI) cls += " found";
+            else if (idx === sortJ || idx === sortJ + 1) cls += " active";
+          }
+          const heightPx = Math.max(24, Math.round((val / maxVal) * 96));
+          return `<div class="${cls}"><div class="viz-bar" style="height:${heightPx}px"></div><span class="viz-val">${val}</span></div>`;
+        })
+        .join("");
+    };
+
+    const resetViz = () => {
+      stopAutoPlay();
+      done = false;
+      foundIdx = -1;
+      mid = -1;
+      if (algoMode === "bsearch") {
+        const set = new Set();
+        while (set.size < 9) set.add(Math.floor(Math.random() * 85) + 10);
+        arr = Array.from(set).sort((a, b) => a - b);
+        target = arr[Math.floor(Math.random() * arr.length)];
+        lo = 0;
+        hi = arr.length - 1;
+        vizStatus.textContent = `Target: ${target} · Range [${lo}..${hi}]. Press Step or Auto Play.`;
+      } else {
+        arr = Array.from({ length: 8 }, () => Math.floor(Math.random() * 80) + 15);
+        sortI = 0;
+        sortJ = 0;
+        vizStatus.textContent = "Bubble Sort ready. Press Step or Auto Play.";
+      }
+      renderViz();
+    };
+
+    const stepViz = () => {
+      if (done) {
+        stopAutoPlay();
+        return;
+      }
+      if (algoMode === "bsearch") {
+        if (lo > hi) {
+          done = true;
+          vizStatus.textContent = `Target ${target} not found.`;
+          stopAutoPlay();
+          renderViz();
+          return;
+        }
+        mid = Math.floor((lo + hi) / 2);
+        if (arr[mid] === target) {
+          foundIdx = mid;
+          done = true;
+          vizStatus.textContent = `Found ${target} at index ${mid} in O(log n)!`;
+          stopAutoPlay();
+        } else if (arr[mid] < target) {
+          vizStatus.textContent = `mid=${mid} (${arr[mid]}) < ${target} -> search right [${mid + 1}..${hi}]`;
+          lo = mid + 1;
+        } else {
+          vizStatus.textContent = `mid=${mid} (${arr[mid]}) > ${target} -> search left [${lo}..${mid - 1}]`;
+          hi = mid - 1;
+        }
+      } else {
+        if (sortI >= arr.length - 1) {
+          done = true;
+          vizStatus.textContent = "Array sorted in ascending order!";
+          stopAutoPlay();
+          renderViz();
+          return;
+        }
+        if (arr[sortJ] > arr[sortJ + 1]) {
+          [arr[sortJ], arr[sortJ + 1]] = [arr[sortJ + 1], arr[sortJ]];
+          vizStatus.textContent = `Swapped ${arr[sortJ + 1]} and ${arr[sortJ]} (pass ${sortI + 1})`;
+        } else {
+          vizStatus.textContent = `Compared ${arr[sortJ]} <= ${arr[sortJ + 1]} (pass ${sortI + 1})`;
+        }
+        sortJ++;
+        if (sortJ >= arr.length - 1 - sortI) {
+          sortJ = 0;
+          sortI++;
+          if (sortI >= arr.length - 1) {
+            done = true;
+            vizStatus.textContent = "Array sorted in ascending order!";
+            stopAutoPlay();
+          }
+        }
+      }
+      renderViz();
+    };
+
+    vizTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        vizTabs.forEach((t) => {
+          t.classList.remove("active");
+          t.setAttribute("aria-selected", "false");
+        });
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        algoMode = tab.dataset.algo || "bsearch";
+        resetViz();
+      });
+    });
+
+    if (vizStepBtn) vizStepBtn.addEventListener("click", stepViz);
+    if (vizResetBtn) vizResetBtn.addEventListener("click", resetViz);
+    if (vizPlayBtn) {
+      vizPlayBtn.addEventListener("click", () => {
+        if (playTimer) {
+          stopAutoPlay();
+        } else {
+          if (done) resetViz();
+          vizPlayBtn.textContent = "Pause";
+          playTimer = setInterval(stepViz, 750);
+        }
+      });
+    }
+
+    resetViz();
+  }
+
+  // #5 Interactive Academic Timeline
+  const MILESTONE_DATA = {
+    ssc: {
+      title: "Comilla Shikkha Board Govt. College (2020–2022)",
+      body: "Completed SSC in Science with GPA 5.00 / 5.00, building early curiosity in mathematics and computing."
+    },
+    hsc: {
+      title: "Sonar Bangla College (2023–2024)",
+      body: "Earned HSC GPA 5.00 (PCM: 585/600, Biology: 180/200). Awarded Best Student of the Year 2024 (SBC), 100% Attendance Honor, District 3rd Place at the 45th National Science Fair, and served as President of Student's Forum 2024."
+    },
+    ruet: {
+      title: "RUET · Dept. of CSE (2024–Present · 2nd Year Even Sem)",
+      body: "Pursuing B.Sc. in Computer Science & Engineering (Current CGPA: 3.81; 1st Year Even Sem: 3.95 Excellence Award). Completed Structured Programming, Data Structures, OOP, Discrete Math; now studying Algorithms, Numerical Methods, and Microprocessors."
+    },
+    future: {
+      title: "Future Goal · University Educator & Researcher",
+      body: "Preparing for faculty-mentored undergraduate research, thesis publication (ORCID: 0009-0004-1656-6794), graduate study, and a lifelong career teaching and advancing computer science."
+    }
+  };
+
+  const milestonePanel = document.getElementById("milestone-panel");
+  const milestoneBtns = document.querySelectorAll(".ms-btn");
+  const renderMilestone = (key) => {
+    const item = MILESTONE_DATA[key];
+    if (!milestonePanel || !item) return;
+    milestonePanel.innerHTML = `<h4>${item.title}</h4><p>${item.body}</p>`;
+  };
+
+  if (milestonePanel) {
+    renderMilestone("ruet");
+    milestoneBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        milestoneBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderMilestone(btn.dataset.ms);
+      });
+    });
+  }
+
+  // #2 Evidence & Certificate Lightbox Gallery
+  const lbBackdrop = document.getElementById("lightbox-backdrop");
+  const lbClose = document.getElementById("lb-close");
+  const lbImg = document.getElementById("lb-img");
+  const lbTitle = document.getElementById("lb-title");
+  const lbCaption = document.getElementById("lb-caption");
+
+  const closeLightbox = () => {
+    if (lbBackdrop) lbBackdrop.hidden = true;
+  };
+
+  document.querySelectorAll(".gallery-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      if (!lbBackdrop) return;
+      if (lbImg) {
+        lbImg.src = card.dataset.img || "";
+        lbImg.alt = card.dataset.title || "";
+      }
+      if (lbTitle) lbTitle.textContent = card.dataset.title || "";
+      if (lbCaption) lbCaption.textContent = card.dataset.caption || "";
+      lbBackdrop.hidden = false;
+    });
+  });
+
+  if (lbClose) lbClose.addEventListener("click", closeLightbox);
+  if (lbBackdrop) {
+    lbBackdrop.addEventListener("click", (e) => {
+      if (e.target === lbBackdrop) closeLightbox();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && lbBackdrop && !lbBackdrop.hidden) {
+      closeLightbox();
+    }
+  });
+
+  // #7 Endorsements Carousel (Editable Templates in script.js)
+  const ENDORSEMENTS_DATA = [
+    {
+      quote: "Space reserved for faculty and research mentor feedback as I begin undergraduate research collaborations at RUET.",
+      author: "Faculty / Research Mentor Endorsement",
+      role: "Placeholder Template · Editable in script.js"
+    },
+    {
+      quote: "Space reserved for teammate or Student's Forum peer reflections on leadership, editorial work, and collaborative engineering.",
+      author: "Peer / Collaborator Reflection",
+      role: "Placeholder Template · Editable in script.js"
+    }
+  ];
+
+  const endorseQuote = document.getElementById("endorse-quote");
+  const endorseAuthor = document.getElementById("endorse-author");
+  const endorseRole = document.getElementById("endorse-role");
+  const endorsePrev = document.getElementById("endorse-prev");
+  const endorseNext = document.getElementById("endorse-next");
+  let endorseIdx = 0;
+
+  const renderEndorsement = () => {
+    const item = ENDORSEMENTS_DATA[endorseIdx];
+    if (!endorseQuote || !item) return;
+    endorseQuote.textContent = `"${item.quote}"`;
+    if (endorseAuthor) endorseAuthor.textContent = item.author;
+    if (endorseRole) endorseRole.textContent = item.role;
+  };
+
+  if (endorseQuote) {
+    renderEndorsement();
+    if (endorsePrev) {
+      endorsePrev.addEventListener("click", () => {
+        endorseIdx = (endorseIdx - 1 + ENDORSEMENTS_DATA.length) % ENDORSEMENTS_DATA.length;
+        renderEndorsement();
+      });
+    }
+    if (endorseNext) {
+      endorseNext.addEventListener("click", () => {
+        endorseIdx = (endorseIdx + 1) % ENDORSEMENTS_DATA.length;
+        renderEndorsement();
+      });
+    }
+  }
+
+  // #10 Visitor Guestbook / Wall of Hellos
+  const gbForm = document.getElementById("guestbook-form");
+  const gbWall = document.getElementById("guestbook-wall");
+  const DEFAULT_NOTES = [
+    {
+      name: "Sanjid Alam",
+      role: "Host · RUET CSE (2403057)",
+      msg: "Welcome to my academic dossier! Feel free to leave a hello or feedback below."
+    }
+  ];
+
+  const loadNotes = () => {
+    try {
+      const raw = localStorage.getItem("portfolio-guestbook");
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length) return parsed;
+      }
+    } catch {}
+    return DEFAULT_NOTES;
+  };
+
+  const renderGuestbook = () => {
+    if (!gbWall) return;
+    const notes = loadNotes();
+    gbWall.innerHTML = notes
+      .slice(0, 6)
+      .map(
+        (n) => `
+        <div class="gb-note">
+          <div class="gb-note-top">
+            <strong>${n.name}</strong>
+            <span>${n.role}</span>
+          </div>
+          <p>${n.msg}</p>
+        </div>`
+      )
+      .join("");
+  };
+
+  if (gbWall) renderGuestbook();
+
+  if (gbForm) {
+    gbForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nameEl = document.getElementById("gb-name");
+      const roleEl = document.getElementById("gb-role");
+      const msgEl = document.getElementById("gb-msg");
+      const name = (nameEl?.value || "").trim();
+      const role = (roleEl?.value || "").trim();
+      const msg = (msgEl?.value || "").trim();
+      if (!name || !role || !msg) return;
+
+      const notes = loadNotes();
+      notes.unshift({ name, role, msg });
+      try {
+        localStorage.setItem("portfolio-guestbook", JSON.stringify(notes.slice(0, 12)));
+      } catch {}
+      renderGuestbook();
+      gbForm.reset();
+      showToast("Note posted! Thank you.");
+
+      try {
+        await fetch(VISITOR_GATE_CONFIG.endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            _subject: `Portfolio Guestbook Note from ${name}`,
+            _captcha: "false",
+            name,
+            role,
+            message: msg
+          })
+        });
+      } catch {}
+    });
+  }
 })();
