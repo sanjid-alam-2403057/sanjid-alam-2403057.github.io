@@ -1132,17 +1132,17 @@
     }
   });
 
-  // #7 Endorsements Carousel (Editable Templates in script.js)
+  // #7 Guiding Principles & Reflections (Replace with faculty/mentor quotes anytime)
   const ENDORSEMENTS_DATA = [
     {
-      quote: "Space reserved for faculty and research mentor feedback as I begin undergraduate research collaborations at RUET.",
-      author: "Faculty / Research Mentor Endorsement",
-      role: "Placeholder Template · Editable in script.js"
+      quote: "Strong foundations come from curiosity, consistent effort, and learning alongside peers who challenge us to grow every day.",
+      author: "Sanjid Alam",
+      role: "On Continuous Learning · RUET CSE (2nd Year)"
     },
     {
-      quote: "Space reserved for teammate or Student's Forum peer reflections on leadership, editorial work, and collaborative engineering.",
-      author: "Peer / Collaborator Reflection",
-      role: "Placeholder Template · Editable in script.js"
+      quote: "Good teaching begins with patience and clarity—turning difficult concepts into intuition that any student can build upon.",
+      author: "Sanjid Alam",
+      role: "Teaching & Mentorship Philosophy"
     }
   ];
 
