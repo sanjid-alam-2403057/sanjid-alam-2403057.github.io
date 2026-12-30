@@ -366,11 +366,21 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    document.documentElement.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   if (floatingTop) {
-    floatingTop.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
+    floatingTop.addEventListener("click", scrollToTop);
   }
+
+  document.querySelectorAll('a[href="#top"]').forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      scrollToTop();
+    });
+  });
 
   // Scroll-reveal chapters
   const revealEls = document.querySelectorAll(".reveal");
