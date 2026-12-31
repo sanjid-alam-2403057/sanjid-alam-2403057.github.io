@@ -7,7 +7,7 @@
   const VISITOR_GATE_CONFIG = {
     enabled: true,
     allowSkip: true,
-    playfulSkip: true,
+    playfulSkip: false,
     endpoint: "https://formsubmit.co/ajax/sanjid.cse.ruet@gmail.com"
   };
 
@@ -103,26 +103,19 @@
   const closeVisitorGate = () => {
     if (!visitorGate) return;
     visitorGate.classList.add("closing");
-    document.body.classList.remove("gate-locked");
     setTimeout(() => {
       visitorGate.hidden = true;
       visitorGate.classList.remove("closing");
     }, 260);
   };
 
-  const isCrawler = /bot|crawl|spider|slurp|bingpreview|googlebot|duckduckbot|yandex|headless/i.test(
-    navigator.userAgent || ""
-  );
-
   if (
     VISITOR_GATE_CONFIG.enabled &&
-    !isCrawler &&
     visitorGate &&
     !localStorage.getItem("visitor-checked-in") &&
     !sessionStorage.getItem("visitor-skipped")
   ) {
     visitorGate.hidden = false;
-    document.body.classList.add("gate-locked");
   }
 
   const bindChipGroup = (containerId, hiddenInput, onSelect) => {
