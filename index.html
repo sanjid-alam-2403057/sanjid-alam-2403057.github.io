@@ -175,13 +175,14 @@
           <kbd>Ctrl K</kbd>
         </button>
 
-        <button type="button" class="action-pill" id="print-cv-btn" title="Print / Save as Academic CV" aria-label="Print Academic CV">
+        <button type="button" class="action-pill" id="print-cv-btn" title="Preview &amp; Print Academic CV" aria-label="Preview Academic CV">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="6 9 6 2 18 2 18 9"></polyline>
-            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-            <rect x="6" y="14" width="12" height="8"></rect>
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
           </svg>
-          <span>Print CV</span>
+          <span>Preview CV</span>
         </button>
 
         <button type="button" class="action-pill icon-only" id="theme-toggle" title="Toggle dark/light theme" aria-label="Toggle color theme">
@@ -1507,6 +1508,29 @@
       <img id="lb-img" src="" alt="" class="lb-img" />
       <h3 id="lb-title" class="lb-title"></h3>
       <p id="lb-caption" class="lb-caption"></p>
+    </div>
+  </div>
+
+  <!-- On-Screen Academic CV Preview Modal -->
+  <div class="case-backdrop cv-modal-backdrop" id="cv-preview-backdrop" hidden>
+    <div class="cv-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
+      <div class="cv-modal-toolbar">
+        <div>
+          <span class="case-tag" id="cv-modal-title">Academic CV Preview (A4 · 2 Pages)</span>
+        </div>
+        <div class="cv-modal-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="cv-modal-print">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            <span>Print / Save PDF</span>
+          </button>
+          <button type="button" class="cmd-close" id="cv-modal-close" aria-label="Close CV Preview">Esc</button>
+        </div>
+      </div>
+      <div class="cv-modal-scroll" id="cv-preview-body"></div>
     </div>
   </div>
 

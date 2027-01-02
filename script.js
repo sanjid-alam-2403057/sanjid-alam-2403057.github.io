@@ -272,10 +272,47 @@
     themeToggle.addEventListener("click", toggleTheme);
   }
 
-  // Print Academic CV
+  // Preview & Print Academic CV Modal
+  const cvPreviewBackdrop = document.getElementById("cv-preview-backdrop");
+  const cvPreviewBody = document.getElementById("cv-preview-body");
+  const cvModalClose = document.getElementById("cv-modal-close");
+  const cvModalPrint = document.getElementById("cv-modal-print");
+  const cvSource = document.querySelector(".cv-print-only");
+
+  const openCvPreview = () => {
+    if (!cvPreviewBackdrop || !cvPreviewBody || !cvSource) {
+      window.print();
+      return;
+    }
+    if (!cvPreviewBody.hasChildNodes()) {
+      cvPreviewBody.innerHTML = cvSource.innerHTML;
+    }
+    cvPreviewBackdrop.hidden = false;
+  };
+
+  const closeCvPreview = () => {
+    if (cvPreviewBackdrop) cvPreviewBackdrop.hidden = true;
+  };
+
   if (printCvBtn) {
-    printCvBtn.addEventListener("click", () => window.print());
+    printCvBtn.addEventListener("click", openCvPreview);
   }
+  if (cvModalClose) {
+    cvModalClose.addEventListener("click", closeCvPreview);
+  }
+  if (cvModalPrint) {
+    cvModalPrint.addEventListener("click", () => window.print());
+  }
+  if (cvPreviewBackdrop) {
+    cvPreviewBackdrop.addEventListener("click", (e) => {
+      if (e.target === cvPreviewBackdrop) closeCvPreview();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && cvPreviewBackdrop && !cvPreviewBackdrop.hidden) {
+      closeCvPreview();
+    }
+  });
 
   // Mobile menu toggle
   if (menuToggle && mainNav) {
