@@ -797,6 +797,32 @@
     });
   }
 
+  // RUET 8-Semester Progress Tracker Sync
+  const semNote = document.getElementById("sem-note");
+  const SEM_NOTES = {
+    "1-1": "1st Year Odd (Completed): Structured Programming (C), Calculus, Basic Electrical & Functional English.",
+    "1-2": "1st Year Even (3.95 CGPA Excellence Award): Data Structures, OOP (Java/C++), Competitive Programming & ODEs.",
+    "2-1": "2nd Year Odd (Completed): Discrete Mathematics, Digital Logic Design, Linear Algebra & Software Project I.",
+    "2-2": "Currently in 2-2 (Even Semester): Algorithm Analysis, Numerical Methods, Microprocessors & Technical Writing.",
+    "3-1": "3rd Year Odd (Upcoming): Core systems, deeper algorithmic study, and starting faculty-mentored research.",
+    "3-2": "3rd Year Even (Upcoming): Research specialization, ML/AI projects, and preparing academic publications.",
+    "4-1": "4th Year Odd (Upcoming): Undergraduate B.Sc. Thesis Phase I and advanced electives.",
+    "4-2": "4th Year Even (Goal): B.Sc. Thesis defense, graduation, and transition to graduate study & teaching."
+  };
+
+  document.querySelectorAll("#sem-steps .sem-node").forEach((node) => {
+    node.addEventListener("click", () => {
+      const sem = node.dataset.sem;
+      if (semNote && SEM_NOTES[sem]) {
+        semNote.textContent = SEM_NOTES[sem];
+      }
+      const matchingTab = Array.from(cwTabs).find((t) => t.dataset.sem === sem);
+      if (matchingTab) {
+        matchingTab.click();
+      }
+    });
+  });
+
   // Interactive Project Case-Study Modal
   const PROJECT_CASE_STUDIES = {
     alumni: {

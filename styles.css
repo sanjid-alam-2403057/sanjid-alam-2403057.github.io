@@ -1777,6 +1777,132 @@ code {
   margin-top: 0.2rem;
 }
 
+/* RUET 8-Semester Progress Tracker */
+.sem-tracker {
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem 1.35rem;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1.75rem;
+}
+
+.sem-tracker-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+}
+
+.sem-tracker-head h3 {
+  font-size: 1.18rem;
+  margin: 0;
+}
+
+.sem-summary {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.sem-progress-track {
+  height: 7px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 0.9rem;
+}
+
+.sem-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--emerald), var(--primary), var(--accent));
+}
+
+.sem-steps {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.sem-node {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.45rem 0.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  transition: border-color 0.18s ease, transform 0.15s ease;
+}
+
+.sem-node:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.sem-node strong {
+  font-size: 0.78rem;
+  color: var(--text);
+}
+
+.sem-node small {
+  font-size: 0.65rem;
+}
+
+.sem-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  border: 1px solid var(--border-strong);
+}
+
+.sem-node.done .sem-dot {
+  background: color-mix(in srgb, var(--emerald) 20%, transparent);
+  border-color: var(--emerald);
+  color: var(--emerald);
+}
+
+.sem-node.current {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.sem-node.current .sem-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.sem-note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 760px) {
+  .sem-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 /* RUET Coursework Explorer */
 .coursework-box {
   background: var(--surface);

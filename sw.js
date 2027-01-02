@@ -1,6 +1,6 @@
 // Bump CACHE_VERSION (e.g., "portfolio-v2") whenever you update your portfolio info
 // so visitors' phones and laptops automatically refresh with your new changes.
-const CACHE_VERSION = "portfolio-v2";
+const CACHE_VERSION = "portfolio-v3";
 
 const STATIC_ASSETS = [
   "./",
